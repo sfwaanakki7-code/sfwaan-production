@@ -31,413 +31,547 @@
     },
     "sameAs": [
       "https://sfwaan-cv.vercel.app",
+      "https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez",
       "https://www.tiktok.com/@l.sfwaan.l"
     ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #06030a;
-      --bg-card: rgba(18, 10, 28, 0.72);
-      --purple-royal: #7e22ce;
-      --purple-glow: #a855f7;
-      --crimson-deep: #be123c;
-      --crimson-glow: #f43f5e;
-      --gold-accent: #f59e0b;
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --border-glass: rgba(168, 85, 247, 0.22);
+      --obsidian: #050608;
+      --obsidian-soft: #0B0D12;
+      --surface: rgba(14, 16, 22, 0.88);
+      --surface-elevated: rgba(20, 23, 31, 0.94);
+      --gold: #D4AF37;
+      --gold-light: #E8CA72;
+      --gold-dim: rgba(212, 175, 55, 0.24);
+      --gold-faint: rgba(212, 175, 55, 0.08);
+      --white: #FFFFFF;
+      --text-primary: #F3F4F6;
+      --text-secondary: #A1A7B3;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Cairo', 'Inter', sans-serif;
-      scroll-behavior: smooth;
     }
 
-    html[lang="en"] * {
-      font-family: 'Inter', 'Cairo', sans-serif;
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--obsidian);
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(212, 175, 55, 0.09), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 90% 85%, rgba(255, 255, 255, 0.03), transparent 60%);
+      color: var(--text-primary);
       overflow-x: hidden;
-      line-height: 1.7;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
     }
 
-    #stars-canvas {
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    ::selection {
+      background: rgba(212, 175, 55, 0.28);
+      color: #FFFFFF;
+    }
+
+    /* Subtle architectural grid background */
+    .ambient-grid {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
+      inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 15% 20%, rgba(126, 34, 206, 0.16), transparent 45%),
-                  radial-gradient(circle at 85% 75%, rgba(190, 18, 60, 0.14), transparent 50%),
-                  #06030a;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, black 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, black 20%, transparent 80%);
     }
 
+    .shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(16px);
-      background: rgba(6, 3, 10, 0.82);
-      border-bottom: 1px solid var(--border-glass);
+      z-index: 100;
+      background: rgba(5, 6, 8, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
       padding: 0.9rem 5%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 1rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 0.8rem;
       text-decoration: none;
-      color: #fff;
+      color: var(--white);
+      min-width: 0;
     }
 
-    .brand-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--purple-royal), var(--crimson-deep));
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #161922, #090B10);
+      border: 1px solid var(--gold-dim);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 1.3rem;
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--gold-light);
       flex-shrink: 0;
+      letter-spacing: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
     }
 
     .brand-text h2 {
-      font-size: 1.15rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--white);
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .brand-text span {
-      font-size: 0.76rem;
-      color: var(--purple-glow);
       display: block;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 290px;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.4rem;
+      align-items: center;
+      gap: 1.35rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: var(--text-muted);
+      color: var(--text-secondary);
       text-decoration: none;
+      font-size: 0.85rem;
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: 0.3s;
+      white-space: nowrap;
+      transition: color 0.25s var(--ease);
     }
 
     .nav-links a:hover {
-      color: var(--crimson-glow);
+      color: var(--gold-light);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       flex-shrink: 0;
     }
 
     .lang-btn {
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      color: #e9d5ff;
-      padding: 0.5rem 0.95rem;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.25s;
+      transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
     }
 
     .lang-btn:hover {
-      background: var(--purple-royal);
-      color: #fff;
-      border-color: var(--purple-glow);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: var(--gold-faint);
     }
 
     .header-cta {
-      background: linear-gradient(135deg, var(--purple-royal), var(--crimson-deep));
-      color: #fff;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #050608;
       text-decoration: none;
-      padding: 0.55rem 1.25rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 0 18px rgba(190, 18, 60, 0.45);
-      transition: 0.3s;
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
       white-space: nowrap;
+      transition: transform 0.25s var(--ease), filter 0.25s var(--ease);
     }
 
     .header-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 26px rgba(168, 85, 247, 0.75);
+      transform: translateY(-1px);
+      filter: brightness(1.06);
     }
 
+    /* Hero */
     .hero {
-      padding: 5.2rem 5% 4rem;
-      max-width: 1250px;
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 5.5rem 5% 3.5rem;
       text-align: center;
     }
 
-    .status-pill {
+    .eyebrow-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(190, 18, 60, 0.15);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      padding: 0.4rem 1.2rem;
-      border-radius: 50px;
-      font-size: 0.88rem;
-      color: #fda4af;
-      margin-bottom: 1.5rem;
+      gap: 0.55rem;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--gold-dim);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 1.75rem;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      flex-shrink: 0;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.6vw, 3.55rem);
+      font-size: clamp(1.85rem, 3.8vw, 3.15rem);
       font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 1.2rem;
+      line-height: 1.28;
+      color: var(--white);
+      margin-bottom: 1.35rem;
+      letter-spacing: 0;
     }
 
-    .gradient-text {
-      background: linear-gradient(90deg, #c084fc, #f43f5e, #f59e0b);
+    html[lang="en"] .hero h1 {
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .gold-accent {
+      background: linear-gradient(95deg, #F4DF9E 0%, #D4AF37 55%, #F8E8B8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .hero p {
-      max-width: 820px;
-      margin: 0 auto 2.2rem;
-      font-size: 1.1rem;
-      color: var(--text-muted);
+    .hero-bio {
+      max-width: 780px;
+      margin: 0 auto 2.3rem;
+      font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+      color: var(--text-secondary);
+      font-weight: 400;
     }
 
-    .btn-group {
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 1rem;
-      margin-bottom: 3rem;
+      gap: 0.85rem;
+      margin-bottom: 3.5rem;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--purple-royal), var(--crimson-deep));
-      color: #fff;
-      padding: 0.9rem 2rem;
-      border-radius: 14px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.7rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 1rem;
-      box-shadow: 0 8px 28px rgba(190, 18, 60, 0.4);
-      transition: 0.3s;
-      border: none;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
       cursor: pointer;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 35px rgba(168, 85, 247, 0.65);
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #050608;
+      font-weight: 800;
+      border: 1px solid rgba(232, 202, 114, 0.5);
     }
 
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-glass);
-      color: #fff;
-      padding: 0.9rem 1.8rem;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.98rem;
-      transition: 0.3s;
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
     }
 
-    .btn-outline:hover {
-      background: rgba(168, 85, 247, 0.14);
-      border-color: var(--purple-glow);
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-strong);
+      color: var(--white);
     }
 
-    .stats-bar {
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: var(--gold-faint);
+      color: var(--gold-light);
+    }
+
+    /* Architectural Stats Strip */
+    .stats-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1.2rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 1.8rem;
-      backdrop-filter: blur(12px);
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
     }
 
-    .stat-box h3 {
-      font-size: 2rem;
+    .stat-cell {
+      padding: 1.65rem 1.2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .stat-cell + .stat-cell::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .stat-cell h3 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
       font-weight: 900;
-      color: var(--crimson-glow);
+      color: var(--gold-light);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
     }
 
-    .stat-box p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin: 0;
+    .stat-cell p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
     }
 
+    /* Sections */
     section {
-      padding: 4.5rem 5%;
-      max-width: 1280px;
+      max-width: 1220px;
       margin: 0 auto;
+      padding: 4.5rem 5%;
     }
 
     .section-head {
       text-align: center;
-      margin-bottom: 3rem;
+      max-width: 680px;
+      margin: 0 auto 3.2rem;
     }
 
-    .section-head span {
-      color: var(--crimson-glow);
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    html[lang="ar"] .section-eyebrow {
+      letter-spacing: 0.04em;
     }
 
     .section-head h2 {
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
       font-weight: 900;
-      margin-top: 0.4rem;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
     }
 
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* Services Grid */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.6rem;
+      gap: 1.35rem;
     }
 
     .service-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 1.8rem;
-      backdrop-filter: blur(12px);
-      transition: 0.35s;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .service-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--purple-glow), var(--crimson-glow));
+      transition: transform 0.32s var(--ease), border-color 0.32s var(--ease), background 0.32s var(--ease), box-shadow 0.32s var(--ease);
     }
 
     .service-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(244, 63, 94, 0.55);
-      box-shadow: 0 14px 35px rgba(126, 34, 206, 0.25);
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.45);
+      background: var(--surface-elevated);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
-    .service-num {
-      display: inline-block;
-      background: rgba(168, 85, 247, 0.15);
-      color: #d8b4fe;
-      padding: 0.25rem 0.85rem;
-      border-radius: 50px;
-      font-size: 0.8rem;
+    .service-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      margin-bottom: 1rem;
-      width: fit-content;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .service-index::before {
+      content: "";
+      width: 16px;
+      height: 1px;
+      background: var(--gold);
     }
 
     .service-card h3 {
-      font-size: 1.25rem;
+      font-size: 1.14rem;
       font-weight: 800;
-      margin-bottom: 0.75rem;
-      color: #fff;
+      color: var(--white);
+      margin-bottom: 0.65rem;
+      line-height: 1.4;
     }
 
     .service-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.91rem;
+      margin-bottom: 1.4rem;
+      line-height: 1.65;
     }
 
     .card-actions {
       display: flex;
       gap: 0.6rem;
-      flex-wrap: wrap;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
     }
 
     .card-btn-main {
       flex: 1;
       text-align: center;
-      background: linear-gradient(135deg, var(--purple-royal), var(--crimson-deep));
-      color: #fff;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
       text-decoration: none;
-      padding: 0.6rem 0.9rem;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      padding: 0.58rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.83rem;
       font-weight: 700;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .card-btn-main:hover {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #050608;
+      border-color: var(--gold-light);
     }
 
     .card-btn-test {
       flex: 1;
       text-align: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #fda4af;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
       text-decoration: none;
-      padding: 0.6rem 0.9rem;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      padding: 0.58rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
     }
 
-    .watermark-box {
-      background: linear-gradient(135deg, rgba(30, 12, 48, 0.85), rgba(45, 10, 28, 0.85));
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      border-radius: 24px;
-      padding: 2.5rem;
+    .card-btn-test:hover {
+      border-color: var(--border-strong);
+      color: var(--white);
+    }
+
+    /* Guarantee Frame */
+    .guarantee-box {
+      background: linear-gradient(155deg, rgba(16, 19, 27, 0.94), rgba(8, 10, 14, 0.96));
+      border: 1px solid var(--gold-dim);
+      border-radius: 22px;
+      padding: clamp(1.75rem, 4vw, 3rem);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.2rem;
       align-items: center;
     }
 
-    .wm-preview {
+    .guarantee-box h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 900;
+      color: var(--white);
+      margin: 0.45rem 0 1rem;
+      line-height: 1.32;
+    }
+
+    .guarantee-box p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .wm-frame {
       position: relative;
-      height: 230px;
+      min-height: 220px;
       border-radius: 16px;
-      background: radial-gradient(circle, #3b0764, #09040e);
-      border: 1px solid var(--border-glass);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1), transparent 70%),
+        #07080C;
+      border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 1.5rem;
       overflow: hidden;
+      text-align: center;
     }
 
     .wm-overlay {
@@ -446,145 +580,274 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: rotate(-18deg);
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: rgba(255, 255, 255, 0.22);
-      letter-spacing: 3px;
+      transform: rotate(-14deg);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: rgba(232, 202, 114, 0.11);
       pointer-events: none;
-      border: 2px dashed rgba(244, 63, 94, 0.35);
+      white-space: nowrap;
     }
 
-    .tiktok-showcase {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 24px;
-      padding: 2.5rem;
+    .wm-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .wm-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-dim);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .wm-content h3 {
+      font-size: 1.08rem;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .wm-content p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Portfolio & Credentials Hub */
+    .hub-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(2rem, 4.5vw, 3.25rem);
       text-align: center;
     }
 
+    .hub-box h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 900;
+      color: var(--white);
+      margin: 0.45rem 0 1rem;
+    }
+
+    .hub-box p {
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      font-size: 0.98rem;
+    }
+
+    .hub-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    /* Footer */
     footer {
-      border-top: 1px solid var(--border-glass);
-      padding: 2.5rem 5%;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 5%;
+      margin-top: 1.5rem;
     }
 
-    @media (max-width: 860px) {
-      .nav-links {
-        display: none;
-      }
-      .header-cta {
-        display: none;
-      }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner strong {
+      color: var(--white);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.25s var(--ease);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .stat-cell:nth-child(3)::before { display: none; }
+      .stat-cell:nth-child(3), .stat-cell:nth-child(4) { border-top: 1px solid var(--border); }
+      .guarantee-box { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .brand-text span { display: none; }
+      .header-cta { padding: 0.45rem 0.85rem; font-size: 0.76rem; }
+      .hero { padding-top: 3.5rem; }
+      .cta-row .btn { width: 100%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-inner { justify-content: center; text-align: center; }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-grid" aria-hidden="true"></div>
 
-  <canvas id="stars-canvas"></canvas>
+  <div class="shell">
+    <header>
+      <div class="header-inner">
+        <a href="#" class="brand">
+          <div class="brand-mark">S</div>
+          <div class="brand-text">
+            <h2>SFWAAN PRODUCTION</h2>
+            <span id="brandSub">صفوان العكي • مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a id="navServices" href="#services">القدرات</a></li>
+          <li><a id="navGuarantee" href="#guarantee">نظام المعاينة</a></li>
+          <li><a id="navPortfolio" href="#portfolio">الأعمال</a></li>
+          <li><a id="navCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer">الـ CV التفاعلي</a></li>
+        </ul>
+        <div class="header-actions">
+          <button id="langToggle" type="button" class="lang-btn">English / EN</button>
+          <a id="headerCta" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20دخلت%20موقعك%20وعايز%20أبدأ%20مشروع%20إعلاني%20جديد" target="_blank" rel="noopener noreferrer" class="header-cta">واتساب مباشر</a>
+        </div>
+      </div>
+    </header>
 
-  <header>
-    <a href="#" class="brand">
-      <div class="brand-badge">S</div>
-      <div class="brand-text">
-        <h2>SFWAAN PRODUCTION</h2>
-        <span id="brandSub">صفوان العكي • مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI</span>
-      </div>
-    </a>
-    <ul class="nav-links">
-      <li><a id="navServices" href="#services">الخدمات الحصرية</a></li>
-      <li><a id="navGuarantee" href="#guarantee">نظام المعاينة والتيست</a></li>
-      <li><a id="navPortfolio" href="#portfolio">الاستوديو الحي</a></li>
-      <li><a id="navCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer">السيرة الذاتية CV</a></li>
-    </ul>
-    <div class="header-actions">
-      <button id="langToggle" type="button" class="lang-btn">English / EN</button>
-      <a id="headerCta" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20دخلت%20موقعك%20وعايز%20أبدأ%20مشروع%20جديد" target="_blank" class="header-cta">تواصل واتساب مباشر</a>
-    </div>
-  </header>
+    <main>
+      <div class="hero reveal visible">
+        <div class="eyebrow-pill">
+          <span class="eyebrow-dot"></span>
+          <span id="statusPill">متاح للبراندات في الخليج ومصر — إعلانات تجارية متكاملة من الصفر</span>
+        </div>
+        <h1 id="heroTitle">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI<br><span class="gold-accent">صفوان العكي | SFWAAN PRODUCTION</span></h1>
+        <p id="heroBio" class="hero-bio">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.</p>
+        <div class="cta-row">
+          <a id="heroBtnPrimary" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أطلب%20تيست%20تجريبي%20لمشروعي" target="_blank" rel="noopener noreferrer" class="btn btn-gold">اطلب عينة تجريبية (Test) الآن</a>
+          <a id="heroBtnPortfolio" href="https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">تصفح البورتفوليو العام ↗</a>
+          <a id="heroBtnCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">الـ CV التفاعلي ↗</a>
+          <a id="heroBtnPdf" href="https://drive.google.com/file/d/1--T2F9p9FxWSZPwhvyTVI7LnlOQqbqQR/view" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">تحميل Official CV (PDF) ↓</a>
+        </div>
 
-  <div class="hero">
-    <div id="statusPill" class="status-pill">✨ متاح الآن للبراندات في الخليج ومصر — إعلانات تجارية متكاملة من الصفر</div>
-    <h1 id="heroTitle">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI<br><span class="gradient-text">صفوان العكي | SFWAAN PRODUCTION</span></h1>
-    <p id="heroBio">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.</p>
-    <div class="btn-group">
-      <a id="heroBtnPrimary" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أطلب%20تيست%20تجريبي%20لمشروعي" target="_blank" class="btn-primary">اطلب تيست (عينة تجريبية) الآن</a>
-      <a id="heroBtnCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-outline">تصفح الـ CV التفاعلي والسابقة</a>
-      <a id="heroBtnTiktok" href="https://www.tiktok.com/@l.sfwaan.l" target="_blank" rel="noopener noreferrer" class="btn-outline">استكشف الاستوديو الحي على تيك توك (+55K)</a>
-    </div>
+        <div class="stats-strip reveal">
+          <div class="stat-cell">
+            <h3>14M+</h3>
+            <p id="stat1">مشاهدة عضوية في المحتوى الإعلاني والقصير</p>
+          </div>
+          <div class="stat-cell">
+            <h3>+55,000</h3>
+            <p id="stat2">متابع على الاستوديو الحي (@l.sfwaan.l)</p>
+          </div>
+          <div class="stat-cell">
+            <h3>4K Master</h3>
+            <p id="stat3">جودة تسليم سينمائية جاهزة للبث</p>
+          </div>
+          <div class="stat-cell">
+            <h3>100%</h3>
+            <p id="stat4">معاينة محمية بعلامة مائية قبل الاعتماد</p>
+          </div>
+        </div>
+      </div>
 
-    <div class="stats-bar">
-      <div class="stat-box">
-        <h3>+55,000</h3>
-        <p id="stat1">متابع على منصة تيك توك (@l.sfwaan.l)</p>
+      <section id="services">
+        <div class="section-head reveal">
+          <span id="servicesEyebrow" class="section-eyebrow">منظومة SFWAAN PRODUCTION</span>
+          <h2 id="servicesTitle">القدرات الإنتاجية والإعلانية المتكاملة</h2>
+          <p id="servicesDesc">إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، وهويات بصرية متكاملة تحت إشراف مخرج واحد.</p>
+        </div>
+
+        <div id="servicesGrid" class="services-grid"></div>
+      </section>
+
+      <section id="guarantee">
+        <div class="guarantee-box reveal">
+          <div>
+            <span id="guaranteeEyebrow" class="section-eyebrow">ضمان الجودة وحماية الحقوق</span>
+            <h2 id="guaranteeTitle">شاهد إعلانك أولاً.. واستلم نسخة الماستر 4K بعد الاعتماد</h2>
+            <p id="guaranteeBody">
+              في <strong>SFWAAN PRODUCTION</strong> نمنحك وضوحاً وثقة كاملة؛ تستلم معاينة كاملة للمشروع محمية بعلامة مائية لمراجعتها وطلب التعديلات، وبعد الاعتماد النهائي وإتمام الدفع تستلم النسخة الصافية الجاهزة للبث بجودة 4K.
+            </p>
+            <a id="guaranteeBtn" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أبدأ%20مشروع%20بنظام%20المعاينة" target="_blank" rel="noopener noreferrer" class="btn btn-gold">ابدأ مشروعك التجاري الآن</a>
+          </div>
+          <div class="wm-frame">
+            <div class="wm-overlay">SFWAAN PRODUCTION PREVIEW</div>
+            <div class="wm-content">
+              <span id="wmTag" class="wm-tag">PROTECTED REVIEW CUT</span>
+              <h3 id="wmTitle">معاينة المشروع قبل التسليم النهائي</h3>
+              <p id="wmSub">نسخة المراجعة والاعتماد — ثم تسليم الماستر الصافي 4K</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio">
+        <div class="hub-box reveal">
+          <span id="portEyebrow" class="section-eyebrow">خزنة الأعمال والسيرة الذاتية</span>
+          <h2 id="portTitle">استعرض الإعلانات المكتملة وملف المخرج</h2>
+          <p id="portBody">
+            تصفح خزنة الأعمال المصنّفة حسب القطاعات على Google Drive، أو استعرض الـ CV التفاعلي والنسخة الرسمية PDF، وتابع الاستوديو الحي لـ <strong>صفوان العكي (@l.sfwaan.l)</strong> بأكثر من <strong>55,000 متابع</strong>.
+          </p>
+          <div class="hub-links">
+            <a id="portBtnPrimary" href="https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez" target="_blank" rel="noopener noreferrer" class="btn btn-gold">افتح البورتفوليو العام الكامل ↗</a>
+            <a id="portBtnCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">الـ CV التفاعلي ↗</a>
+            <a id="portBtnPdf" href="https://drive.google.com/file/d/1--T2F9p9FxWSZPwhvyTVI7LnlOQqbqQR/view" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">تحميل Official CV (PDF) ↓</a>
+            <a id="portBtnTiktok" href="https://www.tiktok.com/@l.sfwaan.l" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">تيك توك (@l.sfwaan.l) ↗</a>
+            <a id="portBtnWa" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20شفت%20شغلك%20وعايز%20أبدأ%20إعلان%20تجاري" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">واتساب: 01040779792</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p id="footerText">© جميع الحقوق محفوظة لـ <strong>SFWAAN PRODUCTION — صفوان العكي</strong> | مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI</p>
+        <div class="footer-links">
+          <a id="footCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer">الـ CV التفاعلي</a>
+          <a id="footPdf" href="https://drive.google.com/file/d/1--T2F9p9FxWSZPwhvyTVI7LnlOQqbqQR/view" target="_blank" rel="noopener noreferrer">Official CV PDF</a>
+          <a id="footPort" href="https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez" target="_blank" rel="noopener noreferrer">البورتفوليو العام</a>
+          <a href="https://wa.me/201040779792" target="_blank" rel="noopener noreferrer">+20 104 077 9792</a>
+        </div>
       </div>
-      <div class="stat-box">
-        <h3>10</h3>
-        <p id="stat2">قطاعات إنتاج إعلاني وسينمائي و3D/CGI</p>
-      </div>
-      <div class="stat-box">
-        <h3>4K / Full HD</h3>
-        <p id="stat3">جودة تسليم ماستر جاهزة للبث</p>
-      </div>
-      <div class="stat-box">
-        <h3>100%</h3>
-        <p id="stat4">معاينة بالعلامة المائية قبل الدفع النهائي</p>
-      </div>
-    </div>
+    </footer>
   </div>
 
-  <section id="services">
-    <div class="section-head">
-      <span id="servicesEyebrow">منظومة SFWAAN الحصرية</span>
-      <h2 id="servicesTitle">الخدمات الاحترافية المتكاملة</h2>
-    </div>
-
-    <div id="servicesGrid" class="services-grid"></div>
-  </section>
-
-  <section id="guarantee">
-    <div class="watermark-box">
-      <div>
-        <span id="guaranteeEyebrow" style="color: var(--crimson-glow); font-weight: 800;">ضمان الجودة وحماية الحقوق</span>
-        <h2 id="guaranteeTitle" style="font-size: 2rem; margin: 0.5rem 0 1rem;">شاهد نتيجتك أولاً.. واستلم النسخة الصافية بعد الاعتماد</h2>
-        <p id="guaranteeBody" style="color: var(--text-muted); margin-bottom: 1.5rem;">
-          في <strong>SFWAAN PRODUCTION</strong> نمنحك راحة بال تامة؛ حيث تستلم معاينة كاملة لمشروعك محمية بعلامة مائية واضحة لمراجعتها وطلب أي تعديلات، وبعد رضاك التام وإتمام الدفع تستلم النسخة الأصلية الصافية بجودة 4K بدون أي علامة مائية.
-        </p>
-        <a id="guaranteeBtn" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أبدأ%20مشروع%20بنظام%20المعاينة" target="_blank" class="btn-primary">ابدأ مشروعك بأمان الآن</a>
-      </div>
-      <div class="wm-preview">
-        <div style="text-align: center; z-index: 2;">
-          <h3 id="wmTitle" style="color: #fff;">معاينة المشروع قبل التسليم النهائي</h3>
-          <p id="wmSub" style="color: #fda4af; font-size: 0.9rem;">نسخة المراجعة والتعديلات</p>
-        </div>
-        <div class="wm-overlay">SFWAAN PRODUCTION PREVIEW</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="portfolio">
-    <div class="tiktok-showcase">
-      <span id="portEyebrow" style="color: var(--purple-glow); font-weight: 800;">المعرض الحي والمتجدد</span>
-      <h2 id="portTitle" style="font-size: 2.2rem; margin: 0.5rem 0 1rem;">شاهد أحدث الإعلانات والمشاهد مباشرة</h2>
-      <p id="portBody" style="color: var(--text-muted); max-width: 720px; margin: 0 auto 2rem;">
-        تابع الحساب الرسمي لـ <strong>صفوان العكي (@l.sfwaan.l)</strong> الذي يضم أكثر من <strong>55,000 متابع</strong> لمشاهدة أحدث الإعلانات التجارية السينمائية، مشاهد الـ 3D/CGI، والمؤثرات البصرية الحية.
-      </p>
-      <div class="btn-group" style="margin-bottom: 0;">
-        <a id="portBtnPrimary" href="https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez" target="_blank" rel="noopener noreferrer" class="btn-primary">افتح معرض الأعمال التجاري الكامل</a>
-        <a id="portBtnTiktok" href="https://www.tiktok.com/@l.sfwaan.l" target="_blank" rel="noopener noreferrer" class="btn-outline">معرض تيك توك الرسمي (@l.sfwaan.l)</a>
-        <a id="portBtnWa" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20شفت%20شغلك%20وعايز%20أعمل%20مشروع%20احترافي" target="_blank" class="btn-outline">واتساب مباشر: 01040779792</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p id="footerText">© جميع الحقوق محفوظة لـ <strong>SFWAAN PRODUCTION — صفوان العكي</strong> | مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI | واتساب: 01040779792</p>
-  </footer>
-
   <script>
-    // تنظيف الرابط تلقائياً من زوائد فيسبوك وأي معلمات تتبع لضمان سرعة الفتح
     if (window.location.search.includes('fbclid')) {
       const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
       window.history.replaceState({}, document.title, cleanUrl);
@@ -597,52 +860,60 @@
         metaDesc: "مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.",
         langBtn: "English / EN",
         brandSub: "صفوان العكي • مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI",
-        navServices: "الخدمات الحصرية",
-        navGuarantee: "نظام المعاينة والتيست",
-        navPortfolio: "الاستوديو الحي",
-        navCv: "السيرة الذاتية CV",
-        headerCta: "تواصل واتساب مباشر",
-        statusPill: "✨ متاح الآن للبراندات في الخليج ومصر — إعلانات تجارية متكاملة من الصفر",
-        heroTitle: 'مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI<br><span class="gradient-text">صفوان العكي | SFWAAN PRODUCTION</span>',
+        navServices: "القدرات",
+        navGuarantee: "نظام المعاينة",
+        navPortfolio: "الأعمال",
+        navCv: "الـ CV التفاعلي",
+        headerCta: "واتساب مباشر",
+        statusPill: "متاح للبراندات في الخليج ومصر — إعلانات تجارية متكاملة من الصفر",
+        heroTitle: 'مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ <span dir="ltr">3D/CGI</span><br><span class="gold-accent">صفوان العكي | <span dir="ltr" style="white-space:nowrap">SFWAAN PRODUCTION</span></span>',
         heroBio: "مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.",
-        heroBtnPrimary: "اطلب تيست (عينة تجريبية) الآن",
-        heroBtnCv: "تصفح الـ CV التفاعلي والسابقة",
-        heroBtnTiktok: "استكشف الاستوديو الحي على تيك توك (+55K)",
+        heroBtnPrimary: "اطلب عينة تجريبية (Test) الآن",
+        heroBtnPortfolio: "تصفح البورتفوليو العام ↗",
+        heroBtnCv: "الـ CV التفاعلي ↗",
+        heroBtnPdf: "تحميل Official CV (PDF) ↓",
         stats: [
-          "متابع على منصة تيك توك (@l.sfwaan.l)",
-          "قطاعات إنتاج إعلاني وسينمائي و3D/CGI",
-          "جودة تسليم ماستر جاهزة للبث",
-          "معاينة بالعلامة المائية قبل الدفع النهائي"
+          "مشاهدة عضوية في المحتوى الإعلاني والقصير",
+          'متابع على الاستوديو الحي (<span dir="ltr">@l.sfwaan.l</span>)',
+          "جودة تسليم سينمائية جاهزة للبث",
+          "معاينة محمية بعلامة مائية قبل الاعتماد"
         ],
-        servicesEyebrow: "منظومة SFWAAN الحصرية",
-        servicesTitle: "الخدمات الاحترافية المتكاملة",
+        servicesEyebrow: "منظومة SFWAAN PRODUCTION",
+        servicesTitle: "القدرات الإنتاجية والإعلانية المتكاملة",
+        servicesDesc: "إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، وهويات بصرية متكاملة تحت إشراف مخرج واحد.",
         btnOrder: "اطلب الخدمة",
         btnTest: "اطلب تيست",
         services: [
-          { num: "الخدمة 01", title: "الإعلانات التجارية السينمائية والـ 3D/CGI", desc: "تحويل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، وهندسة صوت وموسيقى تخطف الأنظار وتضاعف المبيعات.", orderMsg: "أهلاً صفوان، عايز أعمل إعلان تجاري سينمائي 3D/CGI", testMsg: "أهلاً صفوان، ممكن تيست لفكرة إعلان تجاري؟" },
-          { num: "الخدمة 02", title: "التجسيد والمحاكاة ثلاثية الأبعاد للمنتجات", desc: "إبراز المنتجات التجارية في مشاهد 3D/CGI بإضاءة سينمائية فائقة الواقعية وزوايا ماكرو دقيقة جاهزة للحملات الإعلانية في الخليج ومصر.", orderMsg: "أهلاً صفوان، عايز خدمة تجسيد منتج 3D/CGI", testMsg: "أهلاً صفوان، ممكن تيست تجسيد 3D لمنتج؟" },
-          { num: "الخدمة 03", title: "الإنتاج السينمائي بملامحك بدون استوديو", desc: "إنتاج أفلام قصيرة ومشاهد سينمائية يظهر فيها العميل بشخصيته وملامحه الحقيقية دون الحاجة للحضور إلى استوديو تصوير تقليدي.", orderMsg: "أهلاً صفوان، عايز أنتج فيديو سينمائي بملامحي", testMsg: "أهلاً صفوان، ممكن تيست مشهد سينمائي بملامحي؟" },
-          { num: "الخدمة 04", title: "المحاكاة المعمارية 3D ومراحل إنشاء المباني", desc: "استعراض مراحل بناء المنشآت والمشاريع العقارية من الأساس حتى التشطيب النهائي مع جولات كاميرا دائرية 360 درجة بتحكم بصري كامل.", orderMsg: "أهلاً صفوان، عايز خدمة المحاكاة المعمارية 3D", testMsg: "أهلاً صفوان، ممكن تيست لمحاكاة مبنى 3D؟" },
-          { num: "الخدمة 05", title: "مونتاج الإعلانات عالي الاستبقاء والريلز", desc: "مونتاج ديناميكي عالي الاستبقاء، هندسة صوت وموسيقى متزامنة، وانتقالات بصرية خاطفة مصممة لرفع المشاهدات والتحويلات.", orderMsg: "أهلاً صفوان، عايز خدمة مونتاج إعلانات عالي الاستبقاء", testMsg: "أهلاً صفوان، ممكن تيست مونتاج قصير؟" },
-          { num: "الخدمة 06", title: "ملفات التقديم PDF لأجهزة المدن والمولات", desc: "إعداد وتصميم ملفات عرض المشروعات الهندسية والتجارية (PDF) لتراخيص الأكشاك والبارتشنات والوحدات داخل المولات وأجهزة المدن بأعلى المعايير الرسمية.", orderMsg: "أهلاً صفوان، عايز أجهز ملف PDF لمشروع تجاري أو جهاز مدينة", testMsg: "أهلاً صفوان، عايز نموذج لملف تقديم مشروع PDF" },
-          { num: "الخدمة 07", title: "تصميم الشعارات والهويات البصرية الملكية", desc: "ابتكار شعارات (Logos) وهويات تجارية كاملة بتجسيد ثلاثي الأبعاد وخامات فاخرة تعكس قوة العلامة التجارية وهيبتها.", orderMsg: "أهلاً صفوان، عايز أصمم لوجو وهوية بصرية", testMsg: "أهلاً صفوان، ممكن تيست مبدئي للوجو؟" },
-          { num: "الخدمة 08", title: "تصميم الصور المصغرة وأغلفة الكتب", desc: "تصميم صور مصغرة (Thumbnails) لليوتيوب وفيسبوك وأغلفة الكتب والمجلات بتركيبات بصرية درامية ترفع نسب النقر والمشاهدة.", orderMsg: "أهلاً صفوان، عايز أطلب خدمة تصميم الصور المصغرة وأغلفة الكتب", testMsg: "أهلاً صفوان، ممكن تيست لتصميم صورة مصغرة؟" },
-          { num: "الخدمة 09", title: "البانرات الاحترافية والأفاتار الشخصي الدائري", desc: "تصميم أغلفة الصفحات (Banners) وصور البروفايل والأفاتار المخصص لمنصات التواصل الاجتماعي بأسلوب يمنح حسابك هيبة فورية.", orderMsg: "أهلاً صفوان، عايز أطلب خدمة البانرات والأفاتار الشخصي", testMsg: "أهلاً صفوان، ممكن تيست لأفاتار وبانر؟" },
-          { num: "الخدمة 10", title: "تصميم مينيوهات المطاعم والكافيهات الشهية", desc: "تصميم قوائم طعام (Menus) وبوسترات سوشيال ميديا للمطاعم والكافيهات بإضاءة وتفاصيل تفتح الشهية وتزيد الطلبات الفورية.", orderMsg: "أهلاً صفوان، عايز أصمم منيو وبوسترات مطعم", testMsg: "أهلاً صفوان، ممكن تيست لتصميم منيو؟" }
+          { num: "01", title: "الإعلانات التجارية السينمائية والـ 3D/CGI", desc: "تحويل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، وهندسة صوت وموسيقى تخطف الأنظار وتضاعف المبيعات.", orderMsg: "أهلاً صفوان، عايز أعمل إعلان تجاري سينمائي 3D/CGI", testMsg: "أهلاً صفوان، ممكن تيست لفكرة إعلان تجاري؟" },
+          { num: "02", title: "التجسيد والمحاكاة ثلاثية الأبعاد للمنتجات", desc: "إبراز المنتجات التجارية في مشاهد 3D/CGI بإضاءة سينمائية فائقة الواقعية وزوايا ماكرو دقيقة جاهزة للحملات الإعلانية في الخليج ومصر.", orderMsg: "أهلاً صفوان، عايز خدمة تجسيد منتج 3D/CGI", testMsg: "أهلاً صفوان، ممكن تيست تجسيد 3D لمنتج؟" },
+          { num: "03", title: "الإنتاج السينمائي بملامحك بدون استوديو", desc: "إنتاج أفلام قصيرة ومشاهد سينمائية يظهر فيها العميل بشخصيته وملامحه الحقيقية دون الحاجة للحضور إلى استوديو تصوير تقليدي.", orderMsg: "أهلاً صفوان، عايز أنتج فيديو سينمائي بملامحي", testMsg: "أهلاً صفوان، ممكن تيست مشهد سينمائي بملامحي؟" },
+          { num: "04", title: "المحاكاة المعمارية 3D ومراحل إنشاء المباني", desc: "استعراض مراحل بناء المنشآت والمشاريع العقارية من الأساس حتى التشطيب النهائي مع جولات كاميرا دائرية 360 درجة بتحكم بصري كامل.", orderMsg: "أهلاً صفوان، عايز خدمة المحاكاة المعمارية 3D", testMsg: "أهلاً صفوان، ممكن تيست لمحاكاة مبنى 3D؟" },
+          { num: "05", title: "مونتاج الإعلانات عالي الاستبقاء والريلز", desc: "مونتاج ديناميكي عالي الاستبقاء، هندسة صوت وموسيقى متزامنة، وانتقالات بصرية خاطفة مصممة لرفع المشاهدات والتحويلات.", orderMsg: "أهلاً صفوان، عايز خدمة مونتاج إعلانات عالي الاستبقاء", testMsg: "أهلاً صفوان، ممكن تيست مونتاج قصير؟" },
+          { num: "06", title: "ملفات التقديم PDF لأجهزة المدن والمولات", desc: "إعداد وتصميم ملفات عرض المشروعات الهندسية والتجارية (PDF) لتراخيص الأكشاك والبارتشنات والوحدات داخل المولات وأجهزة المدن بأعلى المعايير الرسمية.", orderMsg: "أهلاً صفوان، عايز أجهز ملف PDF لمشروع تجاري أو جهاز مدينة", testMsg: "أهلاً صفوان، عايز نموذج لملف تقديم مشروع PDF" },
+          { num: "07", title: "تصميم الشعارات والهويات البصرية الملكية", desc: "ابتكار شعارات (Logos) وهويات تجارية كاملة بتجسيد ثلاثي الأبعاد وخامات فاخرة تعكس قوة العلامة التجارية وهيبتها.", orderMsg: "أهلاً صفوان، عايز أصمم لوجو وهوية بصرية", testMsg: "أهلاً صفوان، ممكن تيست مبدئي للوجو؟" },
+          { num: "08", title: "تصميم الصور المصغرة وأغلفة الكتب", desc: "تصميم صور مصغرة (Thumbnails) لليوتيوب وفيسبوك وأغلفة الكتب والمجلات بتركيبات بصرية درامية ترفع نسب النقر والمشاهدة.", orderMsg: "أهلاً صفوان، عايز أطلب خدمة تصميم الصور المصغرة وأغلفة الكتب", testMsg: "أهلاً صفوان، ممكن تيست لتصميم صورة مصغرة؟" },
+          { num: "09", title: "البانرات الاحترافية والأفاتار الشخصي الدائري", desc: "تصميم أغلفة الصفحات (Banners) وصور البروفايل والأفاتار المخصص لمنصات التواصل الاجتماعي بأسلوب يمنح حسابك هيبة فورية.", orderMsg: "أهلاً صفوان، عايز أطلب خدمة البانرات والأفاتار الشخصي", testMsg: "أهلاً صفوان، ممكن تيست لأفاتار وبانر؟" },
+          { num: "10", title: "تصميم مينيوهات المطاعم والكافيهات الشهية", desc: "تصميم قوائم طعام (Menus) وبوسترات سوشيال ميديا للمطاعم والكافيهات بإضاءة وتفاصيل تفتح الشهية وتزيد الطلبات الفورية.", orderMsg: "أهلاً صفوان، عايز أصمم منيو وبوسترات مطعم", testMsg: "أهلاً صفوان، ممكن تيست لتصميم منيو؟" }
         ],
         guaranteeEyebrow: "ضمان الجودة وحماية الحقوق",
-        guaranteeTitle: "شاهد نتيجتك أولاً.. واستلم النسخة الصافية بعد الاعتماد",
-        guaranteeBody: 'في <strong>SFWAAN PRODUCTION</strong> نمنحك راحة بال تامة؛ حيث تستلم معاينة كاملة لمشروعك محمية بعلامة مائية واضحة لمراجعتها وطلب أي تعديلات، وبعد رضاك التام وإتمام الدفع تستلم النسخة الأصلية الصافية بجودة 4K بدون أي علامة مائية.',
-        guaranteeBtn: "ابدأ مشروعك بأمان الآن",
+        guaranteeTitle: "شاهد إعلانك أولاً.. واستلم نسخة الماستر 4K بعد الاعتماد",
+        guaranteeBody: 'في <strong>SFWAAN PRODUCTION</strong> نمنحك وضوحاً وثقة كاملة؛ تستلم معاينة كاملة للمشروع محمية بعلامة مائية لمراجعتها وطلب التعديلات، وبعد الاعتماد النهائي وإتمام الدفع تستلم النسخة الصافية الجاهزة للبث بجودة 4K.',
+        guaranteeBtn: "ابدأ مشروعك التجاري الآن",
+        wmTag: "PROTECTED REVIEW CUT",
         wmTitle: "معاينة المشروع قبل التسليم النهائي",
-        wmSub: "نسخة المراجعة والتعديلات",
-        portEyebrow: "المعرض الحي والمتجدد",
-        portTitle: "شاهد أحدث الإعلانات والمشاهد مباشرة",
-        portBody: 'تابع الحساب الرسمي لـ <strong>صفوان العكي (@l.sfwaan.l)</strong> الذي يضم أكثر من <strong>55,000 متابع</strong> لمشاهدة أحدث الإعلانات التجارية السينمائية، مشاهد الـ 3D/CGI، والمؤثرات البصرية الحية.',
-        portBtnPrimary: "افتح معرض الأعمال التجاري الكامل",
-        portBtnTiktok: "معرض تيك توك الرسمي (@l.sfwaan.l)",
-        portBtnWa: "واتساب مباشر: 01040779792",
-        footerText: '© جميع الحقوق محفوظة لـ <strong>SFWAAN PRODUCTION — صفوان العكي</strong> | مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI | واتساب: 01040779792'
+        wmSub: "نسخة المراجعة والاعتماد — ثم تسليم الماستر الصافي 4K",
+        portEyebrow: "خزنة الأعمال والسيرة الذاتية",
+        portTitle: "استعرض الإعلانات المكتملة وملف المخرج",
+        portBody: 'تصفح خزنة الأعمال المصنّفة حسب القطاعات على Google Drive، أو استعرض الـ CV التفاعلي والنسخة الرسمية PDF، وتابع الاستوديو الحي لـ <strong>صفوان العكي (@l.sfwaan.l)</strong> بأكثر من <strong>55,000 متابع</strong>.',
+        portBtnPrimary: "افتح البورتفوليو العام الكامل ↗",
+        portBtnCv: "الـ CV التفاعلي ↗",
+        portBtnPdf: "تحميل Official CV (PDF) ↓",
+        portBtnTiktok: "تيك توك (@l.sfwaan.l) ↗",
+        portBtnWa: "واتساب: 01040779792",
+        footerText: '© جميع الحقوق محفوظة لـ <strong>SFWAAN PRODUCTION — صفوان العكي</strong> | مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI',
+        footCv: "الـ CV التفاعلي",
+        footPdf: "Official CV PDF",
+        footPort: "البورتفوليو العام"
       },
       en: {
         dir: "ltr",
@@ -651,55 +922,75 @@
         langBtn: "العربية / AR",
         brandSub: "Safwan El Akki • AI Commercial Director & CGI Producer",
         navServices: "Capabilities",
-        navGuarantee: "Preview Guarantee",
-        navPortfolio: "Live Studio",
+        navGuarantee: "Preview Standard",
+        navPortfolio: "Portfolio",
         navCv: "Interactive CV",
         headerCta: "WhatsApp Direct",
-        statusPill: "✨ Available for Brands Across the Gulf & Egypt — Broadcast-Ready Commercials from Scratch",
-        heroTitle: 'AI Commercial Director &amp; CGI Producer<br><span class="gradient-text">Safwan El Akki | SFWAAN PRODUCTION</span>',
+        statusPill: "Available for Brands Across the Gulf & Egypt — Broadcast-Ready Commercials",
+        heroTitle: 'AI Commercial Director &amp; CGI Producer<br><span class="gold-accent">Safwan El Akki | SFWAAN PRODUCTION</span>',
         heroBio: "AI Commercial Director & CGI Producer & Founder of Sfwaan Production. Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, sound design, and high-retention editing for brands across the Gulf and Egypt.",
-        heroBtnPrimary: "Request a Commercial Test Preview",
-        heroBtnCv: "View Interactive CV & Track Record",
-        heroBtnTiktok: "Explore Live Studio on TikTok (+55K)",
+        heroBtnPrimary: "Request a Test Preview",
+        heroBtnPortfolio: "Explore Commercial Portfolio ↗",
+        heroBtnCv: "Interactive CV ↗",
+        heroBtnPdf: "Download Official CV (PDF) ↓",
         stats: [
-          "Followers on TikTok (@l.sfwaan.l)",
-          "Integrated Commercial, Cinema & 3D/CGI Lines",
-          "Broadcast-Ready Master Delivery Quality",
-          "Protected Watermarked Preview Before Final Payment"
+          "Organic Short-Form & Commercial Views",
+          "Followers on Live Studio (@l.sfwaan.l)",
+          "Broadcast-Ready Master Delivery",
+          "Watermarked Preview Before Approval"
         ],
         servicesEyebrow: "SFWAAN PRODUCTION SUITE",
         servicesTitle: "End-to-End Commercial & CGI Capabilities",
+        servicesDesc: "Cinematic direction, 3D/CGI visuals, sound design, original music, and high-retention editing led by one commercial director.",
         btnOrder: "Start Project",
         btnTest: "Request Test",
         services: [
-          { num: "Service 01", title: "Cinematic & 3D/CGI Brand Commercials", desc: "Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, and custom sound design.", orderMsg: "Hi Safwan, I would like to commission a cinematic 3D/CGI commercial", testMsg: "Hi Safwan, can we run a test preview for a commercial concept?" },
-          { num: "Service 02", title: "3D/CGI Product Visualization & Reveals", desc: "Photorealistic 3D/CGI product showcases with dramatic studio lighting and precision macro angles crafted for Gulf and Egyptian brands.", orderMsg: "Hi Safwan, I need a 3D/CGI product visualization commercial", testMsg: "Hi Safwan, can I request a 3D product reveal test?" },
-          { num: "Service 03", title: "Virtual-Studio Cinema Without Sets", desc: "Directing cinematic brand films and commercials featuring the founder or talent remotely without costly physical studio rentals.", orderMsg: "Hi Safwan, I want to produce a virtual-studio cinematic film", testMsg: "Hi Safwan, can I request a virtual-studio test scene?" },
-          { num: "Service 04", title: "3D Architectural Simulation & 360° Tours", desc: "Full construction progression sequences and immersive 360° interior/exterior camera journeys for real-estate and hospitality developments.", orderMsg: "Hi Safwan, I need a 3D architectural simulation", testMsg: "Hi Safwan, can I request a 3D building test preview?" },
-          { num: "Service 05", title: "High-Retention Commercial Editing & Reels", desc: "Dynamic high-retention pacing, custom sound design and original music, and scroll-stopping visual transitions engineered to convert.", orderMsg: "Hi Safwan, I need high-retention commercial editing", testMsg: "Hi Safwan, can I request a short commercial edit test?" },
-          { num: "Service 06", title: "Mall & City Authority PDF Proposals", desc: "Presentation-ready commercial kiosk, partition, and retail booth PDF portfolios built to meet official mall and municipal standards.", orderMsg: "Hi Safwan, I need a mall or city authority PDF proposal", testMsg: "Hi Safwan, can I see a sample PDF proposal?" },
-          { num: "Service 07", title: "3D Luxury Logos & Brand Identities", desc: "Complete visual identities and metallic 3D logo treatments engineered to elevate brand authority from the very first impression.", orderMsg: "Hi Safwan, I want a 3D logo and brand identity", testMsg: "Hi Safwan, can I request an initial logo concept test?" },
-          { num: "Service 08", title: "High-CTR Thumbnails & Book Covers", desc: "Dramatic, scroll-stopping YouTube thumbnails and editorial book/magazine covers crafted to maximize click-through rates.", orderMsg: "Hi Safwan, I need high-CTR thumbnails or cover design", testMsg: "Hi Safwan, can I request a thumbnail test?" },
-          { num: "Service 09", title: "Executive Banners & Custom Avatars", desc: "Signature channel banners and custom circular avatars tailored for TikTok, Instagram, and corporate social profiles.", orderMsg: "Hi Safwan, I need executive banners and avatar design", testMsg: "Hi Safwan, can I request an avatar and banner test?" },
-          { num: "Service 10", title: "Appetizing F&B Menus & Campaigns", desc: "Commercial restaurant and café menus and visual campaign posters styled with appetizing lighting that drives immediate orders.", orderMsg: "Hi Safwan, I need a restaurant menu and campaign visuals", testMsg: "Hi Safwan, can I request a menu design test?" }
+          { num: "01", title: "Cinematic & 3D/CGI Brand Commercials", desc: "Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, and custom sound design.", orderMsg: "Hi Safwan, I would like to commission a cinematic 3D/CGI commercial", testMsg: "Hi Safwan, can we run a test preview for a commercial concept?" },
+          { num: "02", title: "3D/CGI Product Visualization & Reveals", desc: "Photorealistic 3D/CGI product showcases with dramatic studio lighting and precision macro angles crafted for Gulf and Egyptian brands.", orderMsg: "Hi Safwan, I need a 3D/CGI product visualization commercial", testMsg: "Hi Safwan, can I request a 3D product reveal test?" },
+          { num: "03", title: "Virtual-Studio Cinema Without Sets", desc: "Directing cinematic brand films and commercials featuring the founder or talent remotely without costly physical studio rentals.", orderMsg: "Hi Safwan, I want to produce a virtual-studio cinematic film", testMsg: "Hi Safwan, can I request a virtual-studio test scene?" },
+          { num: "04", title: "3D Architectural Simulation & 360° Tours", desc: "Full construction progression sequences and immersive 360° interior/exterior camera journeys for real-estate and hospitality developments.", orderMsg: "Hi Safwan, I need a 3D architectural simulation", testMsg: "Hi Safwan, can I request a 3D building test preview?" },
+          { num: "05", title: "High-Retention Commercial Editing & Reels", desc: "Dynamic high-retention pacing, custom sound design and original music, and scroll-stopping visual transitions engineered to convert.", orderMsg: "Hi Safwan, I need high-retention commercial editing", testMsg: "Hi Safwan, can I request a short commercial edit test?" },
+          { num: "06", title: "Mall & City Authority PDF Proposals", desc: "Presentation-ready commercial kiosk, partition, and retail booth PDF portfolios built to meet official mall and municipal standards.", orderMsg: "Hi Safwan, I need a mall or city authority PDF proposal", testMsg: "Hi Safwan, can I see a sample PDF proposal?" },
+          { num: "07", title: "3D Luxury Logos & Brand Identities", desc: "Complete visual identities and metallic 3D logo treatments engineered to elevate brand authority from the very first impression.", orderMsg: "Hi Safwan, I want a 3D logo and brand identity", testMsg: "Hi Safwan, can I request an initial logo concept test?" },
+          { num: "08", title: "High-CTR Thumbnails & Book Covers", desc: "Dramatic, scroll-stopping YouTube thumbnails and editorial book/magazine covers crafted to maximize click-through rates.", orderMsg: "Hi Safwan, I need high-CTR thumbnails or cover design", testMsg: "Hi Safwan, can I request a thumbnail test?" },
+          { num: "09", title: "Executive Banners & Custom Avatars", desc: "Signature channel banners and custom circular avatars tailored for TikTok, Instagram, and corporate social profiles.", orderMsg: "Hi Safwan, I need executive banners and avatar design", testMsg: "Hi Safwan, can I request an avatar and banner test?" },
+          { num: "10", title: "Appetizing F&B Menus & Campaigns", desc: "Commercial restaurant and café menus and visual campaign posters styled with appetizing lighting that drives immediate orders.", orderMsg: "Hi Safwan, I need a restaurant menu and campaign visuals", testMsg: "Hi Safwan, can I request a menu design test?" }
         ],
         guaranteeEyebrow: "QUALITY GUARANTEE & PROTECTION",
-        guaranteeTitle: "See Your Result First.. Receive the Clean 4K Master Upon Approval",
-        guaranteeBody: 'At <strong>SFWAAN PRODUCTION</strong> you work with complete peace of mind: review a full watermarked preview of your commercial, request adjustments, and once fully approved and settled, receive the clean, broadcast-ready 4K master with zero watermark.',
-        guaranteeBtn: "Start Your Commercial Safely",
+        guaranteeTitle: "Review Your Commercial First.. Receive the Clean 4K Master Upon Approval",
+        guaranteeBody: 'At <strong>SFWAAN PRODUCTION</strong> you commission with full clarity: review a complete watermarked preview cut, refine every detail, and upon final approval receive the clean, broadcast-ready 4K master.',
+        guaranteeBtn: "Commission Your Commercial",
+        wmTag: "PROTECTED REVIEW CUT",
         wmTitle: "Pre-Delivery Watermarked Preview",
-        wmSub: "Review & Revision Cut",
-        portEyebrow: "LIVE COMMERCIAL SHOWCASE",
-        portTitle: "Watch Latest Commercials & 3D/CGI Reels",
-        portBody: 'Explore the Master Commercial Portfolio or follow <strong>Safwan El Akki (@l.sfwaan.l)</strong> with <strong>55,000+ followers</strong> for the latest cinematic commercials, 3D/CGI visuals, and sound-designed productions.',
-        portBtnPrimary: "Open Full Commercial Portfolio",
-        portBtnTiktok: "Official TikTok Showcase (@l.sfwaan.l)",
-        portBtnWa: "WhatsApp Direct: +20 104 077 9792",
-        footerText: '© All Rights Reserved — <strong>SFWAAN PRODUCTION — Safwan El Akki</strong> | AI Commercial Director &amp; CGI Producer | WhatsApp: +20 104 077 9792'
+        wmSub: "Structured review & revisions — followed by clean 4K master delivery",
+        portEyebrow: "PORTFOLIO VAULT & DIRECTOR PROFILE",
+        portTitle: "Explore Completed Commercials & Director Credentials",
+        portBody: 'Browse the organized multi-industry Commercial Portfolio on Google Drive, explore the Interactive CV or Official PDF CV, and follow <strong>Safwan El Akki (@l.sfwaan.l)</strong> with <strong>55,000+ followers</strong>.',
+        portBtnPrimary: "Open Master Portfolio Vault ↗",
+        portBtnCv: "Interactive CV ↗",
+        portBtnPdf: "Download Official CV (PDF) ↓",
+        portBtnTiktok: "TikTok (@l.sfwaan.l) ↗",
+        portBtnWa: "WhatsApp: +20 104 077 9792",
+        footerText: '© All Rights Reserved — <strong>SFWAAN PRODUCTION — Safwan El Akki</strong> | AI Commercial Director &amp; CGI Producer',
+        footCv: "Interactive CV",
+        footPdf: "Official CV PDF",
+        footPort: "Portfolio Vault"
       }
     };
 
     let currentLang = "ar";
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    function observeReveals() {
+      document.querySelectorAll(".reveal:not(.visible)").forEach(el => observer.observe(el));
+    }
 
     function renderLang(lang) {
       currentLang = lang;
@@ -721,42 +1012,51 @@
       document.getElementById("heroTitle").innerHTML = t.heroTitle;
       document.getElementById("heroBio").textContent = t.heroBio;
       document.getElementById("heroBtnPrimary").textContent = t.heroBtnPrimary;
+      document.getElementById("heroBtnPortfolio").textContent = t.heroBtnPortfolio;
       document.getElementById("heroBtnCv").textContent = t.heroBtnCv;
-      document.getElementById("heroBtnTiktok").textContent = t.heroBtnTiktok;
+      document.getElementById("heroBtnPdf").textContent = t.heroBtnPdf;
 
       t.stats.forEach((s, i) => {
-        document.getElementById("stat" + (i + 1)).textContent = s;
+        document.getElementById("stat" + (i + 1)).innerHTML = s;
       });
 
       document.getElementById("servicesEyebrow").textContent = t.servicesEyebrow;
       document.getElementById("servicesTitle").textContent = t.servicesTitle;
+      document.getElementById("servicesDesc").textContent = t.servicesDesc;
       document.getElementById("servicesGrid").innerHTML = t.services.map(s => `
-        <div class="service-card">
+        <article class="service-card reveal visible">
           <div>
-            <span class="service-num">${s.num}</span>
+            <span class="service-index">${s.num}</span>
             <h3>${s.title}</h3>
             <p>${s.desc}</p>
           </div>
           <div class="card-actions">
-            <a href="https://wa.me/201040779792?text=${encodeURIComponent(s.orderMsg)}" target="_blank" class="card-btn-main">${t.btnOrder}</a>
-            <a href="https://wa.me/201040779792?text=${encodeURIComponent(s.testMsg)}" target="_blank" class="card-btn-test">${t.btnTest}</a>
+            <a href="https://wa.me/201040779792?text=${encodeURIComponent(s.orderMsg)}" target="_blank" rel="noopener noreferrer" class="card-btn-main">${t.btnOrder}</a>
+            <a href="https://wa.me/201040779792?text=${encodeURIComponent(s.testMsg)}" target="_blank" rel="noopener noreferrer" class="card-btn-test">${t.btnTest}</a>
           </div>
-        </div>
+        </article>
       `).join("");
 
       document.getElementById("guaranteeEyebrow").textContent = t.guaranteeEyebrow;
       document.getElementById("guaranteeTitle").textContent = t.guaranteeTitle;
       document.getElementById("guaranteeBody").innerHTML = t.guaranteeBody;
       document.getElementById("guaranteeBtn").textContent = t.guaranteeBtn;
+      document.getElementById("wmTag").textContent = t.wmTag;
       document.getElementById("wmTitle").textContent = t.wmTitle;
       document.getElementById("wmSub").textContent = t.wmSub;
       document.getElementById("portEyebrow").textContent = t.portEyebrow;
       document.getElementById("portTitle").textContent = t.portTitle;
       document.getElementById("portBody").innerHTML = t.portBody;
       document.getElementById("portBtnPrimary").textContent = t.portBtnPrimary;
+      document.getElementById("portBtnCv").textContent = t.portBtnCv;
+      document.getElementById("portBtnPdf").textContent = t.portBtnPdf;
       document.getElementById("portBtnTiktok").textContent = t.portBtnTiktok;
       document.getElementById("portBtnWa").textContent = t.portBtnWa;
       document.getElementById("footerText").innerHTML = t.footerText;
+      document.getElementById("footCv").textContent = t.footCv;
+      document.getElementById("footPdf").textContent = t.footPdf;
+      document.getElementById("footPort").textContent = t.footPort;
+      observeReveals();
     }
 
     document.getElementById("langToggle").addEventListener("click", () => {
@@ -764,46 +1064,6 @@
     });
 
     renderLang("ar");
-
-    // خلفية النجوم الهادئة بألوان الأرجواني والقرمزي
-    const canvas = document.getElementById('stars-canvas');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    const colors = ['#ffffff', '#c084fc', '#f43f5e', '#f59e0b'];
-    for (let i = 0; i < 110; i++) {
-      stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.6 + 0.4,
-        speed: Math.random() * 0.35 + 0.08,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      });
-    }
-
-    function animateStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      stars.forEach(s => {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.color;
-        ctx.fill();
-        s.y -= s.speed;
-        if (s.y < 0) {
-          s.y = canvas.height;
-          s.x = Math.random() * canvas.width;
-        }
-      });
-      requestAnimationFrame(animateStars);
-    }
-    animateStars();
   </script>
 </body>
 </html>
