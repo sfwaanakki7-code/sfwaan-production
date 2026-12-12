@@ -3,11 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SFWAAN PRODUCTION | صفوان العكي - وكالة الإنتاج البصري والهندسة الرقمية</title>
-  <meta name="description" content="المنصة الرسمية للمهندس البصري وصانع المحتوى صفوان العكي - SFWAAN PRODUCTION. تصميم صور، محاكاة معمارية 3D، إنتاج سينمائي، وهويات بصرية فائقة الجودة.">
+  <title>SFWAAN PRODUCTION | صفوان العكي — مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI | AI Commercial Director &amp; CGI Producer</title>
+  <meta name="description" content="مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.">
+  <meta name="keywords" content="SFWAAN PRODUCTION, صفوان العكي, مخرج ومنتج إعلانات بالذكاء الاصطناعي, إعلانات 3D/CGI, AI Commercial Director, CGI Producer, 3D Commercials, Gulf, Egypt">
+  <link rel="canonical" href="https://sfwaan-production.vercel.app">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SFWAAN PRODUCTION | AI Commercial Director &amp; CGI Producer">
+  <meta property="og:description" content="AI Commercial Director &amp; CGI Producer &amp; Founder of Sfwaan Production. Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, sound design, and high-retention editing for brands across the Gulf and Egypt.">
+  <meta property="og:url" content="https://sfwaan-production.vercel.app">
+  <meta property="og:site_name" content="SFWAAN PRODUCTION">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SFWAAN PRODUCTION | AI Commercial Director &amp; CGI Producer">
+  <meta name="twitter:description" content="AI Commercial Director &amp; CGI Producer &amp; Founder of Sfwaan Production. Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, sound design, and high-retention editing for brands across the Gulf and Egypt.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SFWAAN PRODUCTION",
+    "url": "https://sfwaan-production.vercel.app",
+    "description": "AI Commercial Director & CGI Producer & Founder of Sfwaan Production. Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, sound design, and high-retention editing for brands across the Gulf and Egypt.",
+    "founder": {
+      "@type": "Person",
+      "name": "Safwan El Akki",
+      "alternateName": "صفوان العكي",
+      "jobTitle": "AI Commercial Director & CGI Producer",
+      "url": "https://sfwaan-cv.vercel.app"
+    },
+    "sameAs": [
+      "https://sfwaan-cv.vercel.app",
+      "https://www.tiktok.com/@l.sfwaan.l"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #06030a;
@@ -26,8 +56,12 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Inter', sans-serif;
       scroll-behavior: smooth;
+    }
+
+    html[lang="en"] * {
+      font-family: 'Inter', 'Cairo', sans-serif;
     }
 
     body {
@@ -61,6 +95,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
 
     .brand {
@@ -82,6 +117,7 @@
       font-weight: 900;
       font-size: 1.3rem;
       box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+      flex-shrink: 0;
     }
 
     .brand-text h2 {
@@ -92,14 +128,14 @@
     }
 
     .brand-text span {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--purple-glow);
       display: block;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.4rem;
       list-style: none;
     }
 
@@ -107,7 +143,7 @@
       color: var(--text-muted);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: 0.3s;
     }
 
@@ -115,16 +151,42 @@
       color: var(--crimson-glow);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      padding: 0.5rem 0.95rem;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .lang-btn:hover {
+      background: var(--purple-royal);
+      color: #fff;
+      border-color: var(--purple-glow);
+    }
+
     .header-cta {
       background: linear-gradient(135deg, var(--purple-royal), var(--crimson-deep));
       color: #fff;
       text-decoration: none;
-      padding: 0.55rem 1.3rem;
+      padding: 0.55rem 1.25rem;
       border-radius: 50px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       box-shadow: 0 0 18px rgba(190, 18, 60, 0.45);
       transition: 0.3s;
+      white-space: nowrap;
     }
 
     .header-cta:hover {
@@ -133,7 +195,7 @@
     }
 
     .hero {
-      padding: 5.5rem 5% 4rem;
+      padding: 5.2rem 5% 4rem;
       max-width: 1250px;
       margin: 0 auto;
       text-align: center;
@@ -153,7 +215,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.8rem);
+      font-size: clamp(2rem, 4.6vw, 3.55rem);
       font-weight: 900;
       line-height: 1.25;
       margin-bottom: 1.2rem;
@@ -166,9 +228,9 @@
     }
 
     .hero p {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto 2.2rem;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--text-muted);
     }
 
@@ -187,7 +249,7 @@
       border-radius: 14px;
       text-decoration: none;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1rem;
       box-shadow: 0 8px 28px rgba(190, 18, 60, 0.4);
       transition: 0.3s;
       border: none;
@@ -207,7 +269,7 @@
       border-radius: 14px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       transition: 0.3s;
     }
 
@@ -312,7 +374,7 @@
     }
 
     .service-card h3 {
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 800;
       margin-bottom: 0.75rem;
       color: #fff;
@@ -409,8 +471,11 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
       .nav-links {
+        display: none;
+      }
+      .header-cta {
         display: none;
       }
     }
@@ -425,189 +490,74 @@
       <div class="brand-badge">S</div>
       <div class="brand-text">
         <h2>SFWAAN PRODUCTION</h2>
-        <span>صفوان العكي • هندسة وإنتاج بصري</span>
+        <span id="brandSub">صفوان العكي • مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI</span>
       </div>
     </a>
     <ul class="nav-links">
-      <li><a href="#services">الخدمات الحصرية</a></li>
-      <li><a href="#guarantee">نظام المعاينة والتيست</a></li>
-      <li><a href="#portfolio">الاستوديو الحي</a></li>
+      <li><a id="navServices" href="#services">الخدمات الحصرية</a></li>
+      <li><a id="navGuarantee" href="#guarantee">نظام المعاينة والتيست</a></li>
+      <li><a id="navPortfolio" href="#portfolio">الاستوديو الحي</a></li>
+      <li><a id="navCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer">السيرة الذاتية CV</a></li>
     </ul>
-    <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20دخلت%20موقعك%20وعايز%20أبدأ%20مشروع%20جديد" target="_blank" class="header-cta">تواصل واتساب مباشر</a>
+    <div class="header-actions">
+      <button id="langToggle" type="button" class="lang-btn">English / EN</button>
+      <a id="headerCta" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20دخلت%20موقعك%20وعايز%20أبدأ%20مشروع%20جديد" target="_blank" class="header-cta">تواصل واتساب مباشر</a>
+    </div>
   </header>
 
   <div class="hero">
-    <div class="status-pill">✨ متاح الآن لاستلام المشاريع الاحترافية وطلبات التيست التجريبي</div>
-    <h1>فخامة الإنتاج البصري والهندسة الرقمية<br><span class="gradient-text">مع صفوان العكي | SFWAAN PRODUCTION</span></h1>
-    <p>نُحول أفكارك إلى واقع بصري سينمائي ومعماري وإعلاني فائق الدقة بمنظومة إنتاج رقمية خاصة وحصرية، دون الحاجة لاستوديوهات تصوير تقليدية، مع إمكانية طلب عينة تجريبية (Test) لمشروعك قبل البدء.</p>
+    <div id="statusPill" class="status-pill">✨ متاح الآن للبراندات في الخليج ومصر — إعلانات تجارية متكاملة من الصفر</div>
+    <h1 id="heroTitle">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI<br><span class="gradient-text">صفوان العكي | SFWAAN PRODUCTION</span></h1>
+    <p id="heroBio">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.</p>
     <div class="btn-group">
-      <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أطلب%20تيست%20تجريبي%20لمشروعي" target="_blank" class="btn-primary">اطلب تيست (عينة تجريبية) الآن</a>
-      <a href="https://www.tiktok.com/@l.sfwaan.l" target="_blank" class="btn-outline">استكشف الاستوديو الحي على تيك توك (+55K)</a>
+      <a id="heroBtnPrimary" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أطلب%20تيست%20تجريبي%20لمشروعي" target="_blank" class="btn-primary">اطلب تيست (عينة تجريبية) الآن</a>
+      <a id="heroBtnCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-outline">تصفح الـ CV التفاعلي والسابقة</a>
+      <a id="heroBtnTiktok" href="https://www.tiktok.com/@l.sfwaan.l" target="_blank" rel="noopener noreferrer" class="btn-outline">استكشف الاستوديو الحي على تيك توك (+55K)</a>
     </div>
 
     <div class="stats-bar">
       <div class="stat-box">
         <h3>+55,000</h3>
-        <p>متابع على منصة تيك توك (@l.sfwaan.l)</p>
+        <p id="stat1">متابع على منصة تيك توك (@l.sfwaan.l)</p>
       </div>
       <div class="stat-box">
         <h3>10</h3>
-        <p>قطاعات إنتاج بصري وهندسي متكاملة</p>
+        <p id="stat2">قطاعات إنتاج إعلاني وسينمائي و3D/CGI</p>
       </div>
       <div class="stat-box">
         <h3>4K / Full HD</h3>
-        <p>جودة تسليم ماستر فائقة النقاء</p>
+        <p id="stat3">جودة تسليم ماستر جاهزة للبث</p>
       </div>
       <div class="stat-box">
         <h3>100%</h3>
-        <p>معاينة بالعلامة المائية قبل الدفع النهائي</p>
+        <p id="stat4">معاينة بالعلامة المائية قبل الدفع النهائي</p>
       </div>
     </div>
   </div>
 
   <section id="services">
     <div class="section-head">
-      <span>منظومة SFWAAN الحصرية</span>
-      <h2>الخدمات الاحترافية المتكاملة</h2>
+      <span id="servicesEyebrow">منظومة SFWAAN الحصرية</span>
+      <h2 id="servicesTitle">الخدمات الاحترافية المتكاملة</h2>
     </div>
 
-    <div class="services-grid">
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 01</span>
-          <h3>تصميم الصور المصغرة وأغلفة الكتب</h3>
-          <p>تصميم صور مصغرة (Thumbnails) لليوتيوب وفيسبوك وأغلفة الكتب والمجلات بتركيبات بصرية درامية ترفع نسب النقر والمشاهدة من اللحظة الأولى.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أطلب%20خدمة%20تصميم%20الصور%20المصغرة%20وأغلفة%20الكتب" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20ممكن%20تيست%20لتصميم%20صورة%20مصغرة؟" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 02</span>
-          <h3>البانرات الاحترافية والأفاتار الشخصي الدائري</h3>
-          <p>تصميم أغلفة الصفحات (Banners) وصور البروفايل الدائرية والأفاتار المخصص لتيك توك وإنستغرام وفيسبوك بأسلوب يمنح حسابك هيبة فورية.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أطلب%20خدمة%20البانرات%20والأفاتار%20الشخصي" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20ممكن%20تيست%20لأفاتار%20وبانر؟" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 03</span>
-          <h3>ملفات التقديم PDF لأجهزة المدن والمولات</h3>
-          <p>إعداد وتصميم ملفات عرض المشروعات الهندسية والتجارية (PDF) لتراخيص الأكشاك، البارتشنات التجارية، والوحدات داخل المولات وأجهزة المدن بأعلى المعايير الرسمية.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أجهز%20ملف%20PDF%20لمشروع%20تجاري%20أو%20جهاز%20مدينة" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20نموذج%20لملف%20تقديم%20مشروع%20PDF" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 04</span>
-          <h3>المحاكاة المعمارية 3D ومراحل إنشاء المباني</h3>
-          <p>استعراض مراحل بناء المنشآت من الأساس حتى التشطيب النهائي مع جولات كاميرا دائرية 360 درجة من الداخل والخارج بتحكم بصري كامل.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20خدمة%20المحاكاة%20المعمارية%203D%20ومراحل%20الإنشاء" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20ممكن%20تيست%20لمحاكاة%20مبنى%203D؟" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 05</span>
-          <h3>الإنتاج السينمائي بملامحك بدون استوديو</h3>
-          <p>إنتاج أفلام قصيرة ومشاهد سينمائية يظهر فيها العميل بشخصيته وملامحه الحقيقية عبر بناء "ماستر رقمي" متكامل دون الحاجة للحضور إلى استوديو تصوير.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أنتج%20فيديو%20سينمائي%20بملامحي" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20ممكن%20تيست%20ماستر%20رقمي%20بملامحي؟" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 06</span>
-          <h3>الفيديوهات الإعلانية التوليدية الفائقة</h3>
-          <p>صناعة إعلانات تجارية سينمائية للمنتجات والمطاعم والشركات بمؤثرات بصرية وصوتية تخطف الأنظار وتضاعف المبيعات.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أعمل%20فيديو%20إعلاني%20احترافي" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20ممكن%20تيست%20لفكرة%20إعلان؟" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 07</span>
-          <h3>تصميم الشعارات والهويات البصرية الملكية</h3>
-          <p>ابتكار شعارات (Logos) وهويات تجارية كاملة بتجسيد ثلاثي الأبعاد وخامات ميتاليك وذهبية تعكس قوة العلامة التجارية.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أصمم%20لوجو%20وهوية%20بصرية" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20ممكن%20تيست%20مبدئي%20للوجو؟" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 08</span>
-          <h3>تصميم مينيوهات المطاعم والكافيهات الشهية</h3>
-          <p>تصميم قوائم طعام (Menus) وبوسترات سوشيال ميديا للمطاعم والكافيهات بإضاءة وتفاصيل تفتح الشهية وتزيد الطلبات الفورية.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أصمم%20منيو%20وبوسترات%20مطعم" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20ممكن%20تيست%20لتصميم%20منيو؟" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 09</span>
-          <h3>تحرير الفيديو الاحترافي والقوالب الإبداعية</h3>
-          <p>مونتاج ديناميكي سريع الإيقاع، انتقالات بصرية خاطفة، وتصميم قوالب احترافية جاهزة لصناع المحتوى والعلامات التجارية.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20خدمة%20مونتاج%20وتحرير%20فيديو" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20ممكن%20تيست%20مونتاج%20قصير؟" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <span class="service-num">الخدمة 10</span>
-          <h3>التجسيد والمحاكاة ثلاثية الأبعاد للمنتجات</h3>
-          <p>بناء وتجسيد المجسمات والمنتجات التجارية في بيئات إضاءة سينمائية ثلاثية الأبعاد فائقة الواقعية دون الحاجة لبرامج النمذجة التقليدية المعقدة.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20خدمة%20تجسيد%20منتج%203D" target="_blank" class="card-btn-main">اطلب الخدمة</a>
-          <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20ممكن%20تيست%20تجسيد%203D؟" target="_blank" class="card-btn-test">اطلب تيست</a>
-        </div>
-      </div>
-    </div>
+    <div id="servicesGrid" class="services-grid"></div>
   </section>
 
   <section id="guarantee">
     <div class="watermark-box">
       <div>
-        <span style="color: var(--crimson-glow); font-weight: 800;">ضمان الجودة وحماية الحقوق</span>
-        <h2 style="font-size: 2rem; margin: 0.5rem 0 1rem;">شاهد نتيجتك أولاً.. واستلم النسخة الصافية بعد الاعتماد</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+        <span id="guaranteeEyebrow" style="color: var(--crimson-glow); font-weight: 800;">ضمان الجودة وحماية الحقوق</span>
+        <h2 id="guaranteeTitle" style="font-size: 2rem; margin: 0.5rem 0 1rem;">شاهد نتيجتك أولاً.. واستلم النسخة الصافية بعد الاعتماد</h2>
+        <p id="guaranteeBody" style="color: var(--text-muted); margin-bottom: 1.5rem;">
           في <strong>SFWAAN PRODUCTION</strong> نمنحك راحة بال تامة؛ حيث تستلم معاينة كاملة لمشروعك محمية بعلامة مائية واضحة لمراجعتها وطلب أي تعديلات، وبعد رضاك التام وإتمام الدفع تستلم النسخة الأصلية الصافية بجودة 4K بدون أي علامة مائية.
         </p>
-        <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أبدأ%20مشروع%20بنظام%20المعاينة" target="_blank" class="btn-primary">ابدأ مشروعك بأمان الآن</a>
+        <a id="guaranteeBtn" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أبدأ%20مشروع%20بنظام%20المعاينة" target="_blank" class="btn-primary">ابدأ مشروعك بأمان الآن</a>
       </div>
       <div class="wm-preview">
         <div style="text-align: center; z-index: 2;">
-          <h3 style="color: #fff;">معاينة المشروع قبل التسليم النهائي</h3>
-          <p style="color: #fda4af; font-size: 0.9rem;">نسخة المراجعة والتعديلات</p>
+          <h3 id="wmTitle" style="color: #fff;">معاينة المشروع قبل التسليم النهائي</h3>
+          <p id="wmSub" style="color: #fda4af; font-size: 0.9rem;">نسخة المراجعة والتعديلات</p>
         </div>
         <div class="wm-overlay">SFWAAN PRODUCTION PREVIEW</div>
       </div>
@@ -616,20 +566,21 @@
 
   <section id="portfolio">
     <div class="tiktok-showcase">
-      <span style="color: var(--purple-glow); font-weight: 800;">المعرض الحي والمتجدد</span>
-      <h2 style="font-size: 2.2rem; margin: 0.5rem 0 1rem;">شاهد أحدث الإبداعات مباشرة على تيك توك</h2>
-      <p style="color: var(--text-muted); max-width: 680px; margin: 0 auto 2rem;">
-        تابع الحساب الرسمي لـ <strong>صفوان العكي (@l.sfwaan.l)</strong> الذي يضم أكثر من <strong>55,000 متابع</strong> لمشاهدة أحدث الفيديوهات السينمائية، المحاكاة ثلاثية الأبعاد، والمؤثرات البصرية الحية.
+      <span id="portEyebrow" style="color: var(--purple-glow); font-weight: 800;">المعرض الحي والمتجدد</span>
+      <h2 id="portTitle" style="font-size: 2.2rem; margin: 0.5rem 0 1rem;">شاهد أحدث الإعلانات والمشاهد مباشرة</h2>
+      <p id="portBody" style="color: var(--text-muted); max-width: 720px; margin: 0 auto 2rem;">
+        تابع الحساب الرسمي لـ <strong>صفوان العكي (@l.sfwaan.l)</strong> الذي يضم أكثر من <strong>55,000 متابع</strong> لمشاهدة أحدث الإعلانات التجارية السينمائية، مشاهد الـ 3D/CGI، والمؤثرات البصرية الحية.
       </p>
       <div class="btn-group" style="margin-bottom: 0;">
-        <a href="https://www.tiktok.com/@l.sfwaan.l" target="_blank" class="btn-primary">افتح معرض تيك توك الرسمي (@l.sfwaan.l)</a>
-        <a href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20شفت%20شغلك%20وعايز%20أعمل%20مشروع%20احترافي" target="_blank" class="btn-outline">تحدث مع صفوان عبر واتساب: 01040779792</a>
+        <a id="portBtnPrimary" href="https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez" target="_blank" rel="noopener noreferrer" class="btn-primary">افتح معرض الأعمال التجاري الكامل</a>
+        <a id="portBtnTiktok" href="https://www.tiktok.com/@l.sfwaan.l" target="_blank" rel="noopener noreferrer" class="btn-outline">معرض تيك توك الرسمي (@l.sfwaan.l)</a>
+        <a id="portBtnWa" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20شفت%20شغلك%20وعايز%20أعمل%20مشروع%20احترافي" target="_blank" class="btn-outline">واتساب مباشر: 01040779792</a>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>© جميع الحقوق محفوظة لـ <strong>SFWAAN PRODUCTION — صفوان العكي</strong> | للتواصل المباشر واتساب: 01040779792</p>
+    <p id="footerText">© جميع الحقوق محفوظة لـ <strong>SFWAAN PRODUCTION — صفوان العكي</strong> | مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI | واتساب: 01040779792</p>
   </footer>
 
   <script>
@@ -638,6 +589,181 @@
       const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
       window.history.replaceState({}, document.title, cleanUrl);
     }
+
+    const i18n = {
+      ar: {
+        dir: "rtl",
+        pageTitle: "SFWAAN PRODUCTION | صفوان العكي — مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI",
+        metaDesc: "مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.",
+        langBtn: "English / EN",
+        brandSub: "صفوان العكي • مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI",
+        navServices: "الخدمات الحصرية",
+        navGuarantee: "نظام المعاينة والتيست",
+        navPortfolio: "الاستوديو الحي",
+        navCv: "السيرة الذاتية CV",
+        headerCta: "تواصل واتساب مباشر",
+        statusPill: "✨ متاح الآن للبراندات في الخليج ومصر — إعلانات تجارية متكاملة من الصفر",
+        heroTitle: 'مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI<br><span class="gradient-text">صفوان العكي | SFWAAN PRODUCTION</span>',
+        heroBio: "مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.",
+        heroBtnPrimary: "اطلب تيست (عينة تجريبية) الآن",
+        heroBtnCv: "تصفح الـ CV التفاعلي والسابقة",
+        heroBtnTiktok: "استكشف الاستوديو الحي على تيك توك (+55K)",
+        stats: [
+          "متابع على منصة تيك توك (@l.sfwaan.l)",
+          "قطاعات إنتاج إعلاني وسينمائي و3D/CGI",
+          "جودة تسليم ماستر جاهزة للبث",
+          "معاينة بالعلامة المائية قبل الدفع النهائي"
+        ],
+        servicesEyebrow: "منظومة SFWAAN الحصرية",
+        servicesTitle: "الخدمات الاحترافية المتكاملة",
+        btnOrder: "اطلب الخدمة",
+        btnTest: "اطلب تيست",
+        services: [
+          { num: "الخدمة 01", title: "الإعلانات التجارية السينمائية والـ 3D/CGI", desc: "تحويل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، وهندسة صوت وموسيقى تخطف الأنظار وتضاعف المبيعات.", orderMsg: "أهلاً صفوان، عايز أعمل إعلان تجاري سينمائي 3D/CGI", testMsg: "أهلاً صفوان، ممكن تيست لفكرة إعلان تجاري؟" },
+          { num: "الخدمة 02", title: "التجسيد والمحاكاة ثلاثية الأبعاد للمنتجات", desc: "إبراز المنتجات التجارية في مشاهد 3D/CGI بإضاءة سينمائية فائقة الواقعية وزوايا ماكرو دقيقة جاهزة للحملات الإعلانية في الخليج ومصر.", orderMsg: "أهلاً صفوان، عايز خدمة تجسيد منتج 3D/CGI", testMsg: "أهلاً صفوان، ممكن تيست تجسيد 3D لمنتج؟" },
+          { num: "الخدمة 03", title: "الإنتاج السينمائي بملامحك بدون استوديو", desc: "إنتاج أفلام قصيرة ومشاهد سينمائية يظهر فيها العميل بشخصيته وملامحه الحقيقية دون الحاجة للحضور إلى استوديو تصوير تقليدي.", orderMsg: "أهلاً صفوان، عايز أنتج فيديو سينمائي بملامحي", testMsg: "أهلاً صفوان، ممكن تيست مشهد سينمائي بملامحي؟" },
+          { num: "الخدمة 04", title: "المحاكاة المعمارية 3D ومراحل إنشاء المباني", desc: "استعراض مراحل بناء المنشآت والمشاريع العقارية من الأساس حتى التشطيب النهائي مع جولات كاميرا دائرية 360 درجة بتحكم بصري كامل.", orderMsg: "أهلاً صفوان، عايز خدمة المحاكاة المعمارية 3D", testMsg: "أهلاً صفوان، ممكن تيست لمحاكاة مبنى 3D؟" },
+          { num: "الخدمة 05", title: "مونتاج الإعلانات عالي الاستبقاء والريلز", desc: "مونتاج ديناميكي عالي الاستبقاء، هندسة صوت وموسيقى متزامنة، وانتقالات بصرية خاطفة مصممة لرفع المشاهدات والتحويلات.", orderMsg: "أهلاً صفوان، عايز خدمة مونتاج إعلانات عالي الاستبقاء", testMsg: "أهلاً صفوان، ممكن تيست مونتاج قصير؟" },
+          { num: "الخدمة 06", title: "ملفات التقديم PDF لأجهزة المدن والمولات", desc: "إعداد وتصميم ملفات عرض المشروعات الهندسية والتجارية (PDF) لتراخيص الأكشاك والبارتشنات والوحدات داخل المولات وأجهزة المدن بأعلى المعايير الرسمية.", orderMsg: "أهلاً صفوان، عايز أجهز ملف PDF لمشروع تجاري أو جهاز مدينة", testMsg: "أهلاً صفوان، عايز نموذج لملف تقديم مشروع PDF" },
+          { num: "الخدمة 07", title: "تصميم الشعارات والهويات البصرية الملكية", desc: "ابتكار شعارات (Logos) وهويات تجارية كاملة بتجسيد ثلاثي الأبعاد وخامات فاخرة تعكس قوة العلامة التجارية وهيبتها.", orderMsg: "أهلاً صفوان، عايز أصمم لوجو وهوية بصرية", testMsg: "أهلاً صفوان، ممكن تيست مبدئي للوجو؟" },
+          { num: "الخدمة 08", title: "تصميم الصور المصغرة وأغلفة الكتب", desc: "تصميم صور مصغرة (Thumbnails) لليوتيوب وفيسبوك وأغلفة الكتب والمجلات بتركيبات بصرية درامية ترفع نسب النقر والمشاهدة.", orderMsg: "أهلاً صفوان، عايز أطلب خدمة تصميم الصور المصغرة وأغلفة الكتب", testMsg: "أهلاً صفوان، ممكن تيست لتصميم صورة مصغرة؟" },
+          { num: "الخدمة 09", title: "البانرات الاحترافية والأفاتار الشخصي الدائري", desc: "تصميم أغلفة الصفحات (Banners) وصور البروفايل والأفاتار المخصص لمنصات التواصل الاجتماعي بأسلوب يمنح حسابك هيبة فورية.", orderMsg: "أهلاً صفوان، عايز أطلب خدمة البانرات والأفاتار الشخصي", testMsg: "أهلاً صفوان، ممكن تيست لأفاتار وبانر؟" },
+          { num: "الخدمة 10", title: "تصميم مينيوهات المطاعم والكافيهات الشهية", desc: "تصميم قوائم طعام (Menus) وبوسترات سوشيال ميديا للمطاعم والكافيهات بإضاءة وتفاصيل تفتح الشهية وتزيد الطلبات الفورية.", orderMsg: "أهلاً صفوان، عايز أصمم منيو وبوسترات مطعم", testMsg: "أهلاً صفوان، ممكن تيست لتصميم منيو؟" }
+        ],
+        guaranteeEyebrow: "ضمان الجودة وحماية الحقوق",
+        guaranteeTitle: "شاهد نتيجتك أولاً.. واستلم النسخة الصافية بعد الاعتماد",
+        guaranteeBody: 'في <strong>SFWAAN PRODUCTION</strong> نمنحك راحة بال تامة؛ حيث تستلم معاينة كاملة لمشروعك محمية بعلامة مائية واضحة لمراجعتها وطلب أي تعديلات، وبعد رضاك التام وإتمام الدفع تستلم النسخة الأصلية الصافية بجودة 4K بدون أي علامة مائية.',
+        guaranteeBtn: "ابدأ مشروعك بأمان الآن",
+        wmTitle: "معاينة المشروع قبل التسليم النهائي",
+        wmSub: "نسخة المراجعة والتعديلات",
+        portEyebrow: "المعرض الحي والمتجدد",
+        portTitle: "شاهد أحدث الإعلانات والمشاهد مباشرة",
+        portBody: 'تابع الحساب الرسمي لـ <strong>صفوان العكي (@l.sfwaan.l)</strong> الذي يضم أكثر من <strong>55,000 متابع</strong> لمشاهدة أحدث الإعلانات التجارية السينمائية، مشاهد الـ 3D/CGI، والمؤثرات البصرية الحية.',
+        portBtnPrimary: "افتح معرض الأعمال التجاري الكامل",
+        portBtnTiktok: "معرض تيك توك الرسمي (@l.sfwaan.l)",
+        portBtnWa: "واتساب مباشر: 01040779792",
+        footerText: '© جميع الحقوق محفوظة لـ <strong>SFWAAN PRODUCTION — صفوان العكي</strong> | مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI | واتساب: 01040779792'
+      },
+      en: {
+        dir: "ltr",
+        pageTitle: "SFWAAN PRODUCTION | Safwan El Akki — AI Commercial Director & CGI Producer",
+        metaDesc: "AI Commercial Director & CGI Producer & Founder of Sfwaan Production. Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, sound design, and high-retention editing for brands across the Gulf and Egypt.",
+        langBtn: "العربية / AR",
+        brandSub: "Safwan El Akki • AI Commercial Director & CGI Producer",
+        navServices: "Capabilities",
+        navGuarantee: "Preview Guarantee",
+        navPortfolio: "Live Studio",
+        navCv: "Interactive CV",
+        headerCta: "WhatsApp Direct",
+        statusPill: "✨ Available for Brands Across the Gulf & Egypt — Broadcast-Ready Commercials from Scratch",
+        heroTitle: 'AI Commercial Director &amp; CGI Producer<br><span class="gradient-text">Safwan El Akki | SFWAAN PRODUCTION</span>',
+        heroBio: "AI Commercial Director & CGI Producer & Founder of Sfwaan Production. Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, sound design, and high-retention editing for brands across the Gulf and Egypt.",
+        heroBtnPrimary: "Request a Commercial Test Preview",
+        heroBtnCv: "View Interactive CV & Track Record",
+        heroBtnTiktok: "Explore Live Studio on TikTok (+55K)",
+        stats: [
+          "Followers on TikTok (@l.sfwaan.l)",
+          "Integrated Commercial, Cinema & 3D/CGI Lines",
+          "Broadcast-Ready Master Delivery Quality",
+          "Protected Watermarked Preview Before Final Payment"
+        ],
+        servicesEyebrow: "SFWAAN PRODUCTION SUITE",
+        servicesTitle: "End-to-End Commercial & CGI Capabilities",
+        btnOrder: "Start Project",
+        btnTest: "Request Test",
+        services: [
+          { num: "Service 01", title: "Cinematic & 3D/CGI Brand Commercials", desc: "Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, and custom sound design.", orderMsg: "Hi Safwan, I would like to commission a cinematic 3D/CGI commercial", testMsg: "Hi Safwan, can we run a test preview for a commercial concept?" },
+          { num: "Service 02", title: "3D/CGI Product Visualization & Reveals", desc: "Photorealistic 3D/CGI product showcases with dramatic studio lighting and precision macro angles crafted for Gulf and Egyptian brands.", orderMsg: "Hi Safwan, I need a 3D/CGI product visualization commercial", testMsg: "Hi Safwan, can I request a 3D product reveal test?" },
+          { num: "Service 03", title: "Virtual-Studio Cinema Without Sets", desc: "Directing cinematic brand films and commercials featuring the founder or talent remotely without costly physical studio rentals.", orderMsg: "Hi Safwan, I want to produce a virtual-studio cinematic film", testMsg: "Hi Safwan, can I request a virtual-studio test scene?" },
+          { num: "Service 04", title: "3D Architectural Simulation & 360° Tours", desc: "Full construction progression sequences and immersive 360° interior/exterior camera journeys for real-estate and hospitality developments.", orderMsg: "Hi Safwan, I need a 3D architectural simulation", testMsg: "Hi Safwan, can I request a 3D building test preview?" },
+          { num: "Service 05", title: "High-Retention Commercial Editing & Reels", desc: "Dynamic high-retention pacing, custom sound design and original music, and scroll-stopping visual transitions engineered to convert.", orderMsg: "Hi Safwan, I need high-retention commercial editing", testMsg: "Hi Safwan, can I request a short commercial edit test?" },
+          { num: "Service 06", title: "Mall & City Authority PDF Proposals", desc: "Presentation-ready commercial kiosk, partition, and retail booth PDF portfolios built to meet official mall and municipal standards.", orderMsg: "Hi Safwan, I need a mall or city authority PDF proposal", testMsg: "Hi Safwan, can I see a sample PDF proposal?" },
+          { num: "Service 07", title: "3D Luxury Logos & Brand Identities", desc: "Complete visual identities and metallic 3D logo treatments engineered to elevate brand authority from the very first impression.", orderMsg: "Hi Safwan, I want a 3D logo and brand identity", testMsg: "Hi Safwan, can I request an initial logo concept test?" },
+          { num: "Service 08", title: "High-CTR Thumbnails & Book Covers", desc: "Dramatic, scroll-stopping YouTube thumbnails and editorial book/magazine covers crafted to maximize click-through rates.", orderMsg: "Hi Safwan, I need high-CTR thumbnails or cover design", testMsg: "Hi Safwan, can I request a thumbnail test?" },
+          { num: "Service 09", title: "Executive Banners & Custom Avatars", desc: "Signature channel banners and custom circular avatars tailored for TikTok, Instagram, and corporate social profiles.", orderMsg: "Hi Safwan, I need executive banners and avatar design", testMsg: "Hi Safwan, can I request an avatar and banner test?" },
+          { num: "Service 10", title: "Appetizing F&B Menus & Campaigns", desc: "Commercial restaurant and café menus and visual campaign posters styled with appetizing lighting that drives immediate orders.", orderMsg: "Hi Safwan, I need a restaurant menu and campaign visuals", testMsg: "Hi Safwan, can I request a menu design test?" }
+        ],
+        guaranteeEyebrow: "QUALITY GUARANTEE & PROTECTION",
+        guaranteeTitle: "See Your Result First.. Receive the Clean 4K Master Upon Approval",
+        guaranteeBody: 'At <strong>SFWAAN PRODUCTION</strong> you work with complete peace of mind: review a full watermarked preview of your commercial, request adjustments, and once fully approved and settled, receive the clean, broadcast-ready 4K master with zero watermark.',
+        guaranteeBtn: "Start Your Commercial Safely",
+        wmTitle: "Pre-Delivery Watermarked Preview",
+        wmSub: "Review & Revision Cut",
+        portEyebrow: "LIVE COMMERCIAL SHOWCASE",
+        portTitle: "Watch Latest Commercials & 3D/CGI Reels",
+        portBody: 'Explore the Master Commercial Portfolio or follow <strong>Safwan El Akki (@l.sfwaan.l)</strong> with <strong>55,000+ followers</strong> for the latest cinematic commercials, 3D/CGI visuals, and sound-designed productions.',
+        portBtnPrimary: "Open Full Commercial Portfolio",
+        portBtnTiktok: "Official TikTok Showcase (@l.sfwaan.l)",
+        portBtnWa: "WhatsApp Direct: +20 104 077 9792",
+        footerText: '© All Rights Reserved — <strong>SFWAAN PRODUCTION — Safwan El Akki</strong> | AI Commercial Director &amp; CGI Producer | WhatsApp: +20 104 077 9792'
+      }
+    };
+
+    let currentLang = "ar";
+
+    function renderLang(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.pageTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", t.metaDesc);
+
+      document.getElementById("langToggle").textContent = t.langBtn;
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("navServices").textContent = t.navServices;
+      document.getElementById("navGuarantee").textContent = t.navGuarantee;
+      document.getElementById("navPortfolio").textContent = t.navPortfolio;
+      document.getElementById("navCv").textContent = t.navCv;
+      document.getElementById("headerCta").textContent = t.headerCta;
+      document.getElementById("statusPill").textContent = t.statusPill;
+      document.getElementById("heroTitle").innerHTML = t.heroTitle;
+      document.getElementById("heroBio").textContent = t.heroBio;
+      document.getElementById("heroBtnPrimary").textContent = t.heroBtnPrimary;
+      document.getElementById("heroBtnCv").textContent = t.heroBtnCv;
+      document.getElementById("heroBtnTiktok").textContent = t.heroBtnTiktok;
+
+      t.stats.forEach((s, i) => {
+        document.getElementById("stat" + (i + 1)).textContent = s;
+      });
+
+      document.getElementById("servicesEyebrow").textContent = t.servicesEyebrow;
+      document.getElementById("servicesTitle").textContent = t.servicesTitle;
+      document.getElementById("servicesGrid").innerHTML = t.services.map(s => `
+        <div class="service-card">
+          <div>
+            <span class="service-num">${s.num}</span>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+          </div>
+          <div class="card-actions">
+            <a href="https://wa.me/201040779792?text=${encodeURIComponent(s.orderMsg)}" target="_blank" class="card-btn-main">${t.btnOrder}</a>
+            <a href="https://wa.me/201040779792?text=${encodeURIComponent(s.testMsg)}" target="_blank" class="card-btn-test">${t.btnTest}</a>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("guaranteeEyebrow").textContent = t.guaranteeEyebrow;
+      document.getElementById("guaranteeTitle").textContent = t.guaranteeTitle;
+      document.getElementById("guaranteeBody").innerHTML = t.guaranteeBody;
+      document.getElementById("guaranteeBtn").textContent = t.guaranteeBtn;
+      document.getElementById("wmTitle").textContent = t.wmTitle;
+      document.getElementById("wmSub").textContent = t.wmSub;
+      document.getElementById("portEyebrow").textContent = t.portEyebrow;
+      document.getElementById("portTitle").textContent = t.portTitle;
+      document.getElementById("portBody").innerHTML = t.portBody;
+      document.getElementById("portBtnPrimary").textContent = t.portBtnPrimary;
+      document.getElementById("portBtnTiktok").textContent = t.portBtnTiktok;
+      document.getElementById("portBtnWa").textContent = t.portBtnWa;
+      document.getElementById("footerText").innerHTML = t.footerText;
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      renderLang(currentLang === "ar" ? "en" : "ar");
+    });
+
+    renderLang("ar");
 
     // خلفية النجوم الهادئة بألوان الأرجواني والقرمزي
     const canvas = document.getElementById('stars-canvas');
