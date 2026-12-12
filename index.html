@@ -11,6 +11,7 @@
   <meta property="og:title" content="SFWAAN PRODUCTION | AI Commercial Director &amp; CGI Producer">
   <meta property="og:description" content="AI Commercial Director &amp; CGI Producer &amp; Founder of Sfwaan Production. Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, sound design, and high-retention editing for brands across the Gulf and Egypt.">
   <meta property="og:url" content="https://sfwaan-production.vercel.app">
+  <meta property="og:image" content="https://sfwaan-production.vercel.app/public/safwan-portrait.jpg">
   <meta property="og:site_name" content="SFWAAN PRODUCTION">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SFWAAN PRODUCTION | AI Commercial Director &amp; CGI Producer">
@@ -27,6 +28,7 @@
       "name": "Safwan El Akki",
       "alternateName": "صفوان العكي",
       "jobTitle": "AI Commercial Director & CGI Producer",
+      "image": "https://sfwaan-production.vercel.app/public/safwan-portrait.jpg",
       "url": "https://sfwaan-cv.vercel.app"
     },
     "sameAs": [
@@ -41,19 +43,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --obsidian: #050608;
-      --obsidian-soft: #0B0D12;
-      --surface: rgba(14, 16, 22, 0.88);
-      --surface-elevated: rgba(20, 23, 31, 0.94);
-      --gold: #D4AF37;
-      --gold-light: #E8CA72;
-      --gold-dim: rgba(212, 175, 55, 0.24);
-      --gold-faint: rgba(212, 175, 55, 0.08);
+      --bg-black: #07070A;
+      --bg-deep: #0D0B14;
+      --surface: rgba(13, 11, 20, 0.78);
+      --surface-hover: rgba(20, 15, 32, 0.92);
+      --crimson: #E11D48;
+      --crimson-deep: #DC2626;
+      --purple: #7C3AED;
+      --purple-bright: #9333EA;
+      --purple-dark: #4C1D95;
       --white: #FFFFFF;
-      --text-primary: #F3F4F6;
-      --text-secondary: #A1A7B3;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --silver: #D4D4D8;
+      --muted: #A1A1AA;
+      --border-glass: rgba(147, 51, 234, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -65,16 +68,13 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--obsidian);
+      background-color: var(--bg-black);
     }
 
     body {
       font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: var(--obsidian);
-      background-image:
-        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(212, 175, 55, 0.09), transparent 65%),
-        radial-gradient(ellipse 50% 40% at 90% 85%, rgba(255, 255, 255, 0.03), transparent 60%);
-      color: var(--text-primary);
+      background-color: var(--bg-black);
+      color: var(--white);
       overflow-x: hidden;
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
@@ -86,22 +86,53 @@
     }
 
     ::selection {
-      background: rgba(212, 175, 55, 0.28);
+      background: rgba(225, 29, 72, 0.35);
       color: #FFFFFF;
     }
 
-    /* Subtle architectural grid background */
-    .ambient-grid {
+    /* Ambient Mesh Gradient Backdrop (Black x Deep Purple x Crimson) */
+    .ambient-mesh {
       position: fixed;
       inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 48% at 15% 12%, rgba(76, 29, 149, 0.34), transparent 62%),
+        radial-gradient(ellipse 55% 44% at 86% 18%, rgba(225, 29, 72, 0.19), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 50% 92%, rgba(124, 58, 237, 0.22), transparent 65%),
+        linear-gradient(180deg, #07070A 0%, #0D0B14 52%, #07070A 100%);
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
       pointer-events: none;
       z-index: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, black 20%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, black 20%, transparent 80%);
+      opacity: 0.35;
+      animation: meshDrift 14s ease-in-out infinite alternate;
+    }
+
+    .orb-purple {
+      width: 460px;
+      height: 460px;
+      top: -120px;
+      inset-inline-start: -100px;
+      background: radial-gradient(circle, #7C3AED 0%, #4C1D95 60%, transparent 100%);
+    }
+
+    .orb-crimson {
+      width: 420px;
+      height: 420px;
+      bottom: -140px;
+      inset-inline-end: -100px;
+      background: radial-gradient(circle, #E11D48 0%, #DC2626 55%, transparent 100%);
+      animation-delay: -6s;
+    }
+
+    @keyframes meshDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, -22px, 0) scale(1.08); }
     }
 
     .shell {
@@ -114,16 +145,16 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(5, 6, 8, 0.84);
+      background: rgba(7, 7, 10, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(147, 51, 234, 0.22);
     }
 
     .header-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0.9rem 5%;
+      padding: 0.88rem 5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -142,17 +173,16 @@
     .brand-mark {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #161922, #090B10);
-      border: 1px solid var(--gold-dim);
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--crimson), var(--purple));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--gold-light);
+      font-weight: 900;
+      font-size: 1.18rem;
+      color: var(--white);
       flex-shrink: 0;
-      letter-spacing: 0;
+      box-shadow: 0 0 22px rgba(225, 29, 72, 0.35);
     }
 
     .brand-text {
@@ -161,7 +191,7 @@
 
     .brand-text h2 {
       font-size: 0.98rem;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.08em;
       color: var(--white);
       line-height: 1.2;
@@ -171,31 +201,31 @@
     .brand-text span {
       display: block;
       font-size: 0.74rem;
-      color: var(--text-secondary);
+      color: var(--silver);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 290px;
+      max-width: 300px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.35rem;
+      gap: 1.4rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: var(--text-secondary);
+      color: var(--silver);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       white-space: nowrap;
       transition: color 0.25s var(--ease);
     }
 
     .nav-links a:hover {
-      color: var(--gold-light);
+      color: var(--crimson);
     }
 
     .header-actions {
@@ -206,78 +236,85 @@
     }
 
     .lang-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      padding: 0.48rem 0.9rem;
+      background: rgba(76, 29, 149, 0.28);
+      border: 1px solid rgba(147, 51, 234, 0.45);
+      color: var(--white);
+      padding: 0.48rem 0.92rem;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
     }
 
     .lang-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      background: var(--gold-faint);
+      border-color: var(--crimson);
+      background: rgba(225, 29, 72, 0.22);
     }
 
     .header-cta {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #050608;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: var(--white);
       text-decoration: none;
-      padding: 0.5rem 1.15rem;
+      padding: 0.5rem 1.2rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 800;
       white-space: nowrap;
-      transition: transform 0.25s var(--ease), filter 0.25s var(--ease);
+      box-shadow: 0 4px 18px rgba(225, 29, 72, 0.35);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
 
     .header-cta:hover {
       transform: translateY(-1px);
-      filter: brightness(1.06);
+      box-shadow: 0 8px 26px rgba(225, 29, 72, 0.5);
     }
 
-    /* Hero */
+    /* Split Editorial Director Hero */
     .hero {
-      max-width: 1120px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 5.5rem 5% 3.5rem;
-      text-align: center;
+      padding: 4rem 5% 3rem;
     }
 
-    .eyebrow-pill {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .director-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.4rem 1.1rem;
+      padding: 0.38rem 1rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--gold-dim);
+      background: rgba(76, 29, 149, 0.25);
+      border: 1px solid rgba(147, 51, 234, 0.45);
       font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--gold-light);
-      margin-bottom: 1.75rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.35rem;
     }
 
-    .eyebrow-dot {
-      width: 6px;
-      height: 6px;
+    .live-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--gold-light);
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
       flex-shrink: 0;
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 3.8vw, 3.15rem);
+      font-size: clamp(1.9rem, 3.8vw, 3.25rem);
       font-weight: 900;
-      line-height: 1.28;
+      line-height: 1.26;
       color: var(--white);
-      margin-bottom: 1.35rem;
-      letter-spacing: 0;
+      margin-bottom: 1.15rem;
     }
 
     html[lang="en"] .hero h1 {
@@ -285,27 +322,24 @@
       line-height: 1.15;
     }
 
-    .gold-accent {
-      background: linear-gradient(95deg, #F4DF9E 0%, #D4AF37 55%, #F8E8B8 100%);
+    .accent-gradient {
+      background: linear-gradient(95deg, #FFFFFF 0%, #E11D48 48%, #9333EA 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
     .hero-bio {
-      max-width: 780px;
-      margin: 0 auto 2.3rem;
-      font-size: clamp(0.98rem, 1.5vw, 1.12rem);
-      color: var(--text-secondary);
-      font-weight: 400;
+      font-size: clamp(0.96rem, 1.35vw, 1.08rem);
+      color: var(--silver);
+      margin-bottom: 2rem;
+      max-width: 650px;
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.85rem;
-      margin-bottom: 3.5rem;
+      gap: 0.75rem;
     }
 
     .btn {
@@ -313,109 +347,194 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.88rem 1.7rem;
+      padding: 0.85rem 1.5rem;
       border-radius: 12px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       text-decoration: none;
-      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
       cursor: pointer;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-      color: #050608;
-      font-weight: 800;
-      border: 1px solid rgba(232, 202, 114, 0.5);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-strong);
+    .btn-crimson {
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
       color: var(--white);
+      font-weight: 800;
+      border: 1px solid rgba(225, 29, 72, 0.6);
+      box-shadow: 0 8px 26px rgba(225, 29, 72, 0.32);
     }
 
-    .btn-ghost:hover {
+    .btn-crimson:hover {
       transform: translateY(-2px);
-      border-color: var(--gold);
-      background: var(--gold-faint);
-      color: var(--gold-light);
+      box-shadow: 0 12px 34px rgba(225, 29, 72, 0.5);
     }
 
-    /* Architectural Stats Strip */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
+    .btn-glass {
+      background: rgba(13, 11, 20, 0.78);
+      border: 1px solid rgba(147, 51, 234, 0.42);
+      color: var(--white);
+      backdrop-filter: blur(12px);
     }
 
-    .stat-cell {
-      padding: 1.65rem 1.2rem;
-      text-align: center;
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      border-color: var(--crimson);
+      background: rgba(76, 29, 149, 0.32);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+    }
+
+    /* Executive Director Portrait Card */
+    .portrait-stage {
+      display: flex;
+      justify-content: center;
       position: relative;
     }
 
-    .stat-cell + .stat-cell::before {
-      content: "";
-      position: absolute;
-      inset-inline-start: 0;
-      top: 20%;
-      height: 60%;
-      width: 1px;
-      background: var(--border);
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 4 / 5;
+      border-radius: 26px;
+      padding: 3px;
+      background: linear-gradient(145deg, var(--crimson) 0%, var(--purple-bright) 52%, var(--purple-dark) 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 44px rgba(124, 58, 237, 0.25);
     }
 
-    .stat-cell h3 {
-      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    .portrait-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 23px;
+      overflow: hidden;
+      background: #0D0B14;
+      position: relative;
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .portrait-frame:hover .portrait-inner img {
+      transform: scale(1.03);
+    }
+
+    .portrait-caption {
+      position: absolute;
+      inset-inline: 14px;
+      bottom: 14px;
+      background: rgba(7, 7, 10, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(147, 51, 234, 0.42);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .portrait-caption strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.25;
+    }
+
+    .portrait-caption span {
+      font-size: 0.72rem;
+      color: var(--silver);
+    }
+
+    .caption-tag {
+      background: linear-gradient(135deg, var(--crimson), var(--purple));
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.06em;
+    }
+
+    /* Animated KPI Counters Bar */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 18px;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--crimson);
+      box-shadow: 0 14px 36px rgba(225, 29, 72, 0.16), 0 0 24px rgba(124, 58, 237, 0.18);
+    }
+
+    .stat-val {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
       font-weight: 900;
-      color: var(--gold-light);
       line-height: 1.15;
       margin-bottom: 0.35rem;
+      background: linear-gradient(95deg, #FFFFFF 15%, #E11D48 65%, #9333EA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .stat-cell p {
+    .stat-card p {
       font-size: 0.84rem;
-      color: var(--text-secondary);
+      color: var(--silver);
       line-height: 1.45;
     }
 
     /* Sections */
     section {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 4.5rem 5%;
+      padding: 4.25rem 5%;
     }
 
     .section-head {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 3.2rem;
+      max-width: 700px;
+      margin: 0 auto 3rem;
     }
 
     .section-eyebrow {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--crimson);
+      font-size: 0.8rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 0.55rem;
     }
 
     html[lang="ar"] .section-eyebrow {
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .section-head h2 {
-      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
       font-weight: 900;
       color: var(--white);
       line-height: 1.25;
@@ -423,11 +542,11 @@
     }
 
     .section-head p {
-      color: var(--text-secondary);
+      color: var(--silver);
       font-size: 0.96rem;
     }
 
-    /* Services Grid */
+    /* Interactive Service Cards with Custom Visual Icons */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -436,51 +555,88 @@
 
     .service-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem;
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 18px;
+      padding: 1.7rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
+      overflow: hidden;
       transition: transform 0.32s var(--ease), border-color 0.32s var(--ease), background 0.32s var(--ease), box-shadow 0.32s var(--ease);
     }
 
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(212, 175, 55, 0.45);
-      background: var(--surface-elevated);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .service-index {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--gold-light);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.85rem;
-    }
-
-    .service-index::before {
+    .service-card::before {
       content: "";
-      width: 16px;
-      height: 1px;
-      background: var(--gold);
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--purple-bright), transparent);
+      opacity: 0.65;
+      transition: opacity 0.3s var(--ease);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(225, 29, 72, 0.58);
+      background: var(--surface-hover);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 0 0 28px rgba(124, 58, 237, 0.22);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.18), rgba(124, 58, 237, 0.28));
+      border: 1px solid rgba(147, 51, 234, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+    }
+
+    .service-card:hover .icon-badge {
+      transform: scale(1.06);
+      background: linear-gradient(135deg, var(--crimson), var(--purple));
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .service-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--silver);
+      background: rgba(76, 29, 149, 0.3);
+      border: 1px solid rgba(147, 51, 234, 0.35);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
     }
 
     .service-card h3 {
       font-size: 1.14rem;
       font-weight: 800;
       color: var(--white);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
       line-height: 1.4;
     }
 
     .service-card p {
-      color: var(--text-secondary);
+      color: var(--silver);
       font-size: 0.91rem;
       margin-bottom: 1.4rem;
       line-height: 1.65;
@@ -490,58 +646,57 @@
       display: flex;
       gap: 0.6rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-subtle);
     }
 
     .card-btn-main {
       flex: 1;
       text-align: center;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--gold-dim);
-      color: var(--gold-light);
+      background: linear-gradient(135deg, var(--crimson), var(--purple));
+      color: var(--white);
       text-decoration: none;
-      padding: 0.58rem 0.85rem;
-      border-radius: 9px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
       font-size: 0.83rem;
       font-weight: 700;
-      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+      transition: filter 0.25s var(--ease), transform 0.25s var(--ease);
     }
 
     .card-btn-main:hover {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #050608;
-      border-color: var(--gold-light);
+      filter: brightness(1.1);
+      transform: translateY(-1px);
     }
 
     .card-btn-test {
       flex: 1;
       text-align: center;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
+      background: rgba(76, 29, 149, 0.22);
+      border: 1px solid rgba(147, 51, 234, 0.42);
+      color: var(--white);
       text-decoration: none;
-      padding: 0.58rem 0.85rem;
-      border-radius: 9px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
       font-size: 0.83rem;
       font-weight: 600;
-      transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
     }
 
     .card-btn-test:hover {
-      border-color: var(--border-strong);
-      color: var(--white);
+      border-color: var(--crimson);
+      background: rgba(225, 29, 72, 0.18);
     }
 
-    /* Guarantee Frame */
+    /* Guarantee Box */
     .guarantee-box {
-      background: linear-gradient(155deg, rgba(16, 19, 27, 0.94), rgba(8, 10, 14, 0.96));
-      border: 1px solid var(--gold-dim);
-      border-radius: 22px;
-      padding: clamp(1.75rem, 4vw, 3rem);
+      background: linear-gradient(145deg, rgba(13, 11, 20, 0.92), rgba(76, 29, 149, 0.26));
+      border: 1px solid rgba(147, 51, 234, 0.42);
+      border-radius: 24px;
+      padding: clamp(1.8rem, 4vw, 3rem);
       display: grid;
       grid-template-columns: 1.25fr 1fr;
       gap: 2.2rem;
       align-items: center;
+      backdrop-filter: blur(16px);
     }
 
     .guarantee-box h2 {
@@ -553,19 +708,20 @@
     }
 
     .guarantee-box p {
-      color: var(--text-secondary);
+      color: var(--silver);
       font-size: 0.96rem;
       margin-bottom: 1.65rem;
     }
 
     .wm-frame {
       position: relative;
-      min-height: 220px;
-      border-radius: 16px;
+      min-height: 225px;
+      border-radius: 18px;
       background:
-        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1), transparent 70%),
-        #07080C;
-      border: 1px solid var(--border-strong);
+        radial-gradient(circle at 30% 30%, rgba(124, 58, 237, 0.35), transparent 65%),
+        radial-gradient(circle at 80% 75%, rgba(225, 29, 72, 0.26), transparent 65%),
+        #07070A;
+      border: 1px solid rgba(225, 29, 72, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -582,9 +738,9 @@
       justify-content: center;
       transform: rotate(-14deg);
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.22em;
-      color: rgba(232, 202, 114, 0.11);
+      color: rgba(255, 255, 255, 0.11);
       pointer-events: none;
       white-space: nowrap;
     }
@@ -600,9 +756,10 @@
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--gold-light);
-      border: 1px solid var(--gold-dim);
-      padding: 0.25rem 0.75rem;
+      color: var(--white);
+      background: rgba(225, 29, 72, 0.22);
+      border: 1px solid rgba(225, 29, 72, 0.5);
+      padding: 0.25rem 0.8rem;
       border-radius: 999px;
       margin-bottom: 0.75rem;
     }
@@ -615,17 +772,18 @@
 
     .wm-content p {
       font-size: 0.84rem;
-      color: var(--text-secondary);
+      color: var(--silver);
       margin: 0;
     }
 
-    /* Portfolio & Credentials Hub */
+    /* Portfolio Hub */
     .hub-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
       padding: clamp(2rem, 4.5vw, 3.25rem);
       text-align: center;
+      backdrop-filter: blur(16px);
     }
 
     .hub-box h2 {
@@ -636,8 +794,8 @@
     }
 
     .hub-box p {
-      color: var(--text-secondary);
-      max-width: 700px;
+      color: var(--silver);
+      max-width: 720px;
       margin: 0 auto 2rem;
       font-size: 0.98rem;
     }
@@ -646,54 +804,51 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.85rem;
+      gap: 0.8rem;
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(147, 51, 234, 0.22);
       padding: 2.2rem 5%;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
+      background: rgba(7, 7, 10, 0.75);
     }
 
     .footer-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      color: var(--text-secondary);
+      color: var(--silver);
       font-size: 0.85rem;
-    }
-
-    .footer-inner strong {
-      color: var(--white);
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.2rem;
+      gap: 1.25rem;
     }
 
     .footer-links a {
-      color: var(--text-secondary);
+      color: var(--silver);
       text-decoration: none;
       font-weight: 600;
       transition: color 0.25s var(--ease);
     }
 
     .footer-links a:hover {
-      color: var(--gold-light);
+      color: var(--crimson);
     }
 
-    /* Smooth scroll reveal */
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
 
     .reveal.visible {
@@ -703,21 +858,24 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
-      * { scroll-behavior: auto; }
+      .ambient-orb { animation: none; }
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2.2rem; }
+      .portrait-stage { order: -1; }
+      .portrait-frame { max-width: 300px; aspect-ratio: 1 / 1; }
+      .hero-bio { margin-inline: auto; }
+      .cta-row { justify-content: center; }
       .stats-strip { grid-template-columns: repeat(2, 1fr); }
-      .stat-cell:nth-child(3)::before { display: none; }
-      .stat-cell:nth-child(3), .stat-cell:nth-child(4) { border-top: 1px solid var(--border); }
       .guarantee-box { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
       .brand-text span { display: none; }
       .header-cta { padding: 0.45rem 0.85rem; font-size: 0.76rem; }
-      .hero { padding-top: 3.5rem; }
+      .hero { padding-top: 2.5rem; }
       .cta-row .btn { width: 100%; }
       .services-grid { grid-template-columns: 1fr; }
       .footer-inner { justify-content: center; text-align: center; }
@@ -725,7 +883,9 @@
   </style>
 </head>
 <body>
-  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-mesh" aria-hidden="true"></div>
+  <div class="ambient-orb orb-purple" aria-hidden="true"></div>
+  <div class="ambient-orb orb-crimson" aria-hidden="true"></div>
 
   <div class="shell">
     <header>
@@ -751,36 +911,57 @@
     </header>
 
     <main>
-      <div class="hero reveal visible">
-        <div class="eyebrow-pill">
-          <span class="eyebrow-dot"></span>
-          <span id="statusPill">متاح للبراندات في الخليج ومصر — إعلانات تجارية متكاملة من الصفر</span>
-        </div>
-        <h1 id="heroTitle">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI<br><span class="gold-accent">صفوان العكي | SFWAAN PRODUCTION</span></h1>
-        <p id="heroBio" class="hero-bio">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.</p>
-        <div class="cta-row">
-          <a id="heroBtnPrimary" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أطلب%20تيست%20تجريبي%20لمشروعي" target="_blank" rel="noopener noreferrer" class="btn btn-gold">اطلب عينة تجريبية (Test) الآن</a>
-          <a id="heroBtnPortfolio" href="https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">تصفح البورتفوليو العام ↗</a>
-          <a id="heroBtnCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">الـ CV التفاعلي ↗</a>
-          <a id="heroBtnPdf" href="https://drive.google.com/file/d/1--T2F9p9FxWSZPwhvyTVI7LnlOQqbqQR/view" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">تحميل Official CV (PDF) ↓</a>
+      <div class="hero">
+        <div class="hero-grid reveal visible">
+          <div>
+            <div class="director-pill">
+              <span class="live-dot"></span>
+              <span id="statusPill">متاح للبراندات في الخليج ومصر — إعلانات تجارية متكاملة من الصفر</span>
+            </div>
+            <h1 id="heroTitle">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ <span dir="ltr">3D/CGI</span><br><span class="accent-gradient">صفوان العكي | <span dir="ltr" style="white-space:nowrap">SFWAAN PRODUCTION</span></span></h1>
+            <p id="heroBio" class="hero-bio">مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.</p>
+            <div class="cta-row">
+              <a id="heroBtnPrimary" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أطلب%20تيست%20تجريبي%20لمشروعي" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">اطلب عينة تجريبية (Test) الآن</a>
+              <a id="heroBtnPortfolio" href="https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez" target="_blank" rel="noopener noreferrer" class="btn btn-glass">البورتفوليو العام ↗</a>
+              <a id="heroBtnCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-glass">الـ CV التفاعلي ↗</a>
+              <a id="heroBtnPdf" href="https://drive.google.com/file/d/1--T2F9p9FxWSZPwhvyTVI7LnlOQqbqQR/view" target="_blank" rel="noopener noreferrer" class="btn btn-glass">تحميل Official CV (PDF) ↓</a>
+            </div>
+          </div>
+
+          <!-- Safwan Executive Director Portrait -->
+          <div class="portrait-stage">
+            <div class="portrait-frame">
+              <div class="portrait-inner">
+                <img src="./public/safwan-portrait.jpg" alt="Safwan El Akki — AI Commercial Director & CGI Producer" />
+                <div class="portrait-caption">
+                  <div>
+                    <strong id="captionName">صفوان العكي</strong>
+                    <span id="captionRole">مخرج ومنتج إعلانات 3D/CGI</span>
+                  </div>
+                  <span class="caption-tag">DIRECTOR</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
+        <!-- Animated Achievement Counters -->
         <div class="stats-strip reveal">
-          <div class="stat-cell">
-            <h3>14M+</h3>
+          <div class="stat-card">
+            <div class="stat-val" data-count="14" data-suffix="M+">14M+</div>
             <p id="stat1">مشاهدة عضوية في المحتوى الإعلاني والقصير</p>
           </div>
-          <div class="stat-cell">
-            <h3>+55,000</h3>
-            <p id="stat2">متابع على الاستوديو الحي (@l.sfwaan.l)</p>
+          <div class="stat-card">
+            <div class="stat-val" data-count="55" data-suffix="K+">55K+</div>
+            <p id="stat2">متابع على الاستوديو الحي (<span dir="ltr">@l.sfwaan.l</span>)</p>
           </div>
-          <div class="stat-cell">
-            <h3>4K Master</h3>
-            <p id="stat3">جودة تسليم سينمائية جاهزة للبث</p>
+          <div class="stat-card">
+            <div class="stat-val" data-count="25" data-suffix="+">25+</div>
+            <p id="stat3">جائزة رسمية معتمدة في الإيقاع والإخراج</p>
           </div>
-          <div class="stat-cell">
-            <h3>100%</h3>
-            <p id="stat4">معاينة محمية بعلامة مائية قبل الاعتماد</p>
+          <div class="stat-card">
+            <div class="stat-val" data-count="10" data-suffix="">10</div>
+            <p id="stat4">خطوط إنتاج إعلاني وسينمائي و3D/CGI متكاملة</p>
           </div>
         </div>
       </div>
@@ -789,9 +970,8 @@
         <div class="section-head reveal">
           <span id="servicesEyebrow" class="section-eyebrow">منظومة SFWAAN PRODUCTION</span>
           <h2 id="servicesTitle">القدرات الإنتاجية والإعلانية المتكاملة</h2>
-          <p id="servicesDesc">إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، وهويات بصرية متكاملة تحت إشراف مخرج واحد.</p>
+          <p id="servicesDesc">إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء تحت إشراف مخرج واحد.</p>
         </div>
-
         <div id="servicesGrid" class="services-grid"></div>
       </section>
 
@@ -803,12 +983,12 @@
             <p id="guaranteeBody">
               في <strong>SFWAAN PRODUCTION</strong> نمنحك وضوحاً وثقة كاملة؛ تستلم معاينة كاملة للمشروع محمية بعلامة مائية لمراجعتها وطلب التعديلات، وبعد الاعتماد النهائي وإتمام الدفع تستلم النسخة الصافية الجاهزة للبث بجودة 4K.
             </p>
-            <a id="guaranteeBtn" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أبدأ%20مشروع%20بنظام%20المعاينة" target="_blank" rel="noopener noreferrer" class="btn btn-gold">ابدأ مشروعك التجاري الآن</a>
+            <a id="guaranteeBtn" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20عايز%20أبدأ%20مشروع%20بنظام%20المعاينة" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">ابدأ مشروعك التجاري الآن</a>
           </div>
           <div class="wm-frame">
             <div class="wm-overlay">SFWAAN PRODUCTION PREVIEW</div>
             <div class="wm-content">
-              <span id="wmTag" class="wm-tag">PROTECTED REVIEW CUT</span>
+              <span id="wmTag" class="wm-tag">DIRECTOR'S PREVIEW CUT</span>
               <h3 id="wmTitle">معاينة المشروع قبل التسليم النهائي</h3>
               <p id="wmSub">نسخة المراجعة والاعتماد — ثم تسليم الماستر الصافي 4K</p>
             </div>
@@ -821,14 +1001,14 @@
           <span id="portEyebrow" class="section-eyebrow">خزنة الأعمال والسيرة الذاتية</span>
           <h2 id="portTitle">استعرض الإعلانات المكتملة وملف المخرج</h2>
           <p id="portBody">
-            تصفح خزنة الأعمال المصنّفة حسب القطاعات على Google Drive، أو استعرض الـ CV التفاعلي والنسخة الرسمية PDF، وتابع الاستوديو الحي لـ <strong>صفوان العكي (@l.sfwaan.l)</strong> بأكثر من <strong>55,000 متابع</strong>.
+            تصفح خزنة الأعمال المصنّفة حسب القطاعات على Google Drive، أو استعرض الـ CV التفاعلي والنسخة الرسمية PDF، وتابع الاستوديو الحي لـ <strong>صفوان العكي (<span dir="ltr">@l.sfwaan.l</span>)</strong> بأكثر من <strong>55,000 متابع</strong>.
           </p>
           <div class="hub-links">
-            <a id="portBtnPrimary" href="https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez" target="_blank" rel="noopener noreferrer" class="btn btn-gold">افتح البورتفوليو العام الكامل ↗</a>
-            <a id="portBtnCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">الـ CV التفاعلي ↗</a>
-            <a id="portBtnPdf" href="https://drive.google.com/file/d/1--T2F9p9FxWSZPwhvyTVI7LnlOQqbqQR/view" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">تحميل Official CV (PDF) ↓</a>
-            <a id="portBtnTiktok" href="https://www.tiktok.com/@l.sfwaan.l" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">تيك توك (@l.sfwaan.l) ↗</a>
-            <a id="portBtnWa" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20شفت%20شغلك%20وعايز%20أبدأ%20إعلان%20تجاري" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">واتساب: 01040779792</a>
+            <a id="portBtnPrimary" href="https://drive.google.com/drive/folders/1S_Aq9rNorkI70_1oiO33WcHTD3nyXOez" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">افتح البورتفوليو العام الكامل ↗</a>
+            <a id="portBtnCv" href="https://sfwaan-cv.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-glass">الـ CV التفاعلي ↗</a>
+            <a id="portBtnPdf" href="https://drive.google.com/file/d/1--T2F9p9FxWSZPwhvyTVI7LnlOQqbqQR/view" target="_blank" rel="noopener noreferrer" class="btn btn-glass">تحميل Official CV (PDF) ↓</a>
+            <a id="portBtnTiktok" href="https://www.tiktok.com/@l.sfwaan.l" target="_blank" rel="noopener noreferrer" class="btn btn-glass">تيك توك (@l.sfwaan.l) ↗</a>
+            <a id="portBtnWa" href="https://wa.me/201040779792?text=أهلاً%20صفوان،%20شفت%20شغلك%20وعايز%20أبدأ%20إعلان%20تجاري" target="_blank" rel="noopener noreferrer" class="btn btn-glass">واتساب: 01040779792</a>
           </div>
         </div>
       </section>
@@ -853,6 +1033,19 @@
       window.history.replaceState({}, document.title, cleanUrl);
     }
 
+    const icons = [
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h20M2 15h20"/></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3"/><rect x="2" y="6" width="13" height="12" rx="2"/></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.8 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.7 1.3 3 3 3h1v10"/><path d="M7 2v7"/><path d="M17 2v20"/><path d="M17 2c2.2 0 4 1.8 4 4v5h-4"/></svg>'
+    ];
+
     const i18n = {
       ar: {
         dir: "rtl",
@@ -866,21 +1059,23 @@
         navCv: "الـ CV التفاعلي",
         headerCta: "واتساب مباشر",
         statusPill: "متاح للبراندات في الخليج ومصر — إعلانات تجارية متكاملة من الصفر",
-        heroTitle: 'مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ <span dir="ltr">3D/CGI</span><br><span class="gold-accent">صفوان العكي | <span dir="ltr" style="white-space:nowrap">SFWAAN PRODUCTION</span></span>',
+        heroTitle: 'مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ <span dir="ltr">3D/CGI</span><br><span class="accent-gradient">صفوان العكي | <span dir="ltr" style="white-space:nowrap">SFWAAN PRODUCTION</span></span>',
         heroBio: "مخرج ومنتج إعلانات بالذكاء الاصطناعي والـ 3D/CGI ومؤسس Sfwaan Production. أحوّل الفكرة أو المنتج الخام إلى إعلان تجاري متكامل من الصفر — إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء للبراندات في الخليج ومصر.",
         heroBtnPrimary: "اطلب عينة تجريبية (Test) الآن",
-        heroBtnPortfolio: "تصفح البورتفوليو العام ↗",
+        heroBtnPortfolio: "البورتفوليو العام ↗",
         heroBtnCv: "الـ CV التفاعلي ↗",
         heroBtnPdf: "تحميل Official CV (PDF) ↓",
+        captionName: "صفوان العكي",
+        captionRole: "مخرج ومنتج إعلانات 3D/CGI",
         stats: [
           "مشاهدة عضوية في المحتوى الإعلاني والقصير",
           'متابع على الاستوديو الحي (<span dir="ltr">@l.sfwaan.l</span>)',
-          "جودة تسليم سينمائية جاهزة للبث",
-          "معاينة محمية بعلامة مائية قبل الاعتماد"
+          "جائزة رسمية معتمدة في الإيقاع والإخراج",
+          "خطوط إنتاج إعلاني وسينمائي و3D/CGI متكاملة"
         ],
         servicesEyebrow: "منظومة SFWAAN PRODUCTION",
         servicesTitle: "القدرات الإنتاجية والإعلانية المتكاملة",
-        servicesDesc: "إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، وهويات بصرية متكاملة تحت إشراف مخرج واحد.",
+        servicesDesc: "إخراج سينمائي، مشاهد 3D/CGI، هندسة صوت وموسيقى، ومونتاج عالي الاستبقاء تحت إشراف مخرج واحد.",
         btnOrder: "اطلب الخدمة",
         btnTest: "اطلب تيست",
         services: [
@@ -888,7 +1083,7 @@
           { num: "02", title: "التجسيد والمحاكاة ثلاثية الأبعاد للمنتجات", desc: "إبراز المنتجات التجارية في مشاهد 3D/CGI بإضاءة سينمائية فائقة الواقعية وزوايا ماكرو دقيقة جاهزة للحملات الإعلانية في الخليج ومصر.", orderMsg: "أهلاً صفوان، عايز خدمة تجسيد منتج 3D/CGI", testMsg: "أهلاً صفوان، ممكن تيست تجسيد 3D لمنتج؟" },
           { num: "03", title: "الإنتاج السينمائي بملامحك بدون استوديو", desc: "إنتاج أفلام قصيرة ومشاهد سينمائية يظهر فيها العميل بشخصيته وملامحه الحقيقية دون الحاجة للحضور إلى استوديو تصوير تقليدي.", orderMsg: "أهلاً صفوان، عايز أنتج فيديو سينمائي بملامحي", testMsg: "أهلاً صفوان، ممكن تيست مشهد سينمائي بملامحي؟" },
           { num: "04", title: "المحاكاة المعمارية 3D ومراحل إنشاء المباني", desc: "استعراض مراحل بناء المنشآت والمشاريع العقارية من الأساس حتى التشطيب النهائي مع جولات كاميرا دائرية 360 درجة بتحكم بصري كامل.", orderMsg: "أهلاً صفوان، عايز خدمة المحاكاة المعمارية 3D", testMsg: "أهلاً صفوان، ممكن تيست لمحاكاة مبنى 3D؟" },
-          { num: "05", title: "مونتاج الإعلانات عالي الاستبقاء والريلز", desc: "مونتاج ديناميكي عالي الاستبقاء، هندسة صوت وموسيقى متزامنة، وانتقالات بصرية خاطفة مصممة لرفع المشاهدات والتحويلات.", orderMsg: "أهلاً صفوان، عايز خدمة مونتاج إعلانات عالي الاستبقاء", testMsg: "أهلاً صفوان، ممكن تيست مونتاج قصير؟" },
+          { num: "05", title: "مونتاج الإعلانات عالي الاستبقاء وهندسة الصوت", desc: "مونتاج ديناميكي عالي الاستبقاء، هندسة صوت وموسيقى متزامنة، وانتقالات بصرية خاطفة مصممة لرفع المشاهدات والتحويلات.", orderMsg: "أهلاً صفوان، عايز خدمة مونتاج إعلانات عالي الاستبقاء", testMsg: "أهلاً صفوان، ممكن تيست مونتاج قصير؟" },
           { num: "06", title: "ملفات التقديم PDF لأجهزة المدن والمولات", desc: "إعداد وتصميم ملفات عرض المشروعات الهندسية والتجارية (PDF) لتراخيص الأكشاك والبارتشنات والوحدات داخل المولات وأجهزة المدن بأعلى المعايير الرسمية.", orderMsg: "أهلاً صفوان، عايز أجهز ملف PDF لمشروع تجاري أو جهاز مدينة", testMsg: "أهلاً صفوان، عايز نموذج لملف تقديم مشروع PDF" },
           { num: "07", title: "تصميم الشعارات والهويات البصرية الملكية", desc: "ابتكار شعارات (Logos) وهويات تجارية كاملة بتجسيد ثلاثي الأبعاد وخامات فاخرة تعكس قوة العلامة التجارية وهيبتها.", orderMsg: "أهلاً صفوان، عايز أصمم لوجو وهوية بصرية", testMsg: "أهلاً صفوان، ممكن تيست مبدئي للوجو؟" },
           { num: "08", title: "تصميم الصور المصغرة وأغلفة الكتب", desc: "تصميم صور مصغرة (Thumbnails) لليوتيوب وفيسبوك وأغلفة الكتب والمجلات بتركيبات بصرية درامية ترفع نسب النقر والمشاهدة.", orderMsg: "أهلاً صفوان، عايز أطلب خدمة تصميم الصور المصغرة وأغلفة الكتب", testMsg: "أهلاً صفوان، ممكن تيست لتصميم صورة مصغرة؟" },
@@ -899,12 +1094,12 @@
         guaranteeTitle: "شاهد إعلانك أولاً.. واستلم نسخة الماستر 4K بعد الاعتماد",
         guaranteeBody: 'في <strong>SFWAAN PRODUCTION</strong> نمنحك وضوحاً وثقة كاملة؛ تستلم معاينة كاملة للمشروع محمية بعلامة مائية لمراجعتها وطلب التعديلات، وبعد الاعتماد النهائي وإتمام الدفع تستلم النسخة الصافية الجاهزة للبث بجودة 4K.',
         guaranteeBtn: "ابدأ مشروعك التجاري الآن",
-        wmTag: "PROTECTED REVIEW CUT",
+        wmTag: "DIRECTOR'S PREVIEW CUT",
         wmTitle: "معاينة المشروع قبل التسليم النهائي",
         wmSub: "نسخة المراجعة والاعتماد — ثم تسليم الماستر الصافي 4K",
         portEyebrow: "خزنة الأعمال والسيرة الذاتية",
         portTitle: "استعرض الإعلانات المكتملة وملف المخرج",
-        portBody: 'تصفح خزنة الأعمال المصنّفة حسب القطاعات على Google Drive، أو استعرض الـ CV التفاعلي والنسخة الرسمية PDF، وتابع الاستوديو الحي لـ <strong>صفوان العكي (@l.sfwaan.l)</strong> بأكثر من <strong>55,000 متابع</strong>.',
+        portBody: 'تصفح خزنة الأعمال المصنّفة حسب القطاعات على Google Drive، أو استعرض الـ CV التفاعلي والنسخة الرسمية PDF، وتابع الاستوديو الحي لـ <strong>صفوان العكي (<span dir="ltr">@l.sfwaan.l</span>)</strong> بأكثر من <strong>55,000 متابع</strong>.',
         portBtnPrimary: "افتح البورتفوليو العام الكامل ↗",
         portBtnCv: "الـ CV التفاعلي ↗",
         portBtnPdf: "تحميل Official CV (PDF) ↓",
@@ -927,17 +1122,19 @@
         navCv: "Interactive CV",
         headerCta: "WhatsApp Direct",
         statusPill: "Available for Brands Across the Gulf & Egypt — Broadcast-Ready Commercials",
-        heroTitle: 'AI Commercial Director &amp; CGI Producer<br><span class="gold-accent">Safwan El Akki | SFWAAN PRODUCTION</span>',
+        heroTitle: 'AI Commercial Director &amp; CGI Producer<br><span class="accent-gradient">Safwan El Akki | <span style="white-space:nowrap">SFWAAN PRODUCTION</span></span>',
         heroBio: "AI Commercial Director & CGI Producer & Founder of Sfwaan Production. Transforming raw products and concepts into complete, broadcast-ready commercials from scratch — cinematic direction, 3D/CGI visuals, sound design, and high-retention editing for brands across the Gulf and Egypt.",
         heroBtnPrimary: "Request a Test Preview",
-        heroBtnPortfolio: "Explore Commercial Portfolio ↗",
+        heroBtnPortfolio: "Master Portfolio ↗",
         heroBtnCv: "Interactive CV ↗",
-        heroBtnPdf: "Download Official CV (PDF) ↓",
+        heroBtnPdf: "Official CV (PDF) ↓",
+        captionName: "Safwan El Akki",
+        captionRole: "AI Commercial Director & CGI Producer",
         stats: [
           "Organic Short-Form & Commercial Views",
           "Followers on Live Studio (@l.sfwaan.l)",
-          "Broadcast-Ready Master Delivery",
-          "Watermarked Preview Before Approval"
+          "Official Awards in Motion & Pacing",
+          "Integrated Commercial & 3D/CGI Lines"
         ],
         servicesEyebrow: "SFWAAN PRODUCTION SUITE",
         servicesTitle: "End-to-End Commercial & CGI Capabilities",
@@ -949,7 +1146,7 @@
           { num: "02", title: "3D/CGI Product Visualization & Reveals", desc: "Photorealistic 3D/CGI product showcases with dramatic studio lighting and precision macro angles crafted for Gulf and Egyptian brands.", orderMsg: "Hi Safwan, I need a 3D/CGI product visualization commercial", testMsg: "Hi Safwan, can I request a 3D product reveal test?" },
           { num: "03", title: "Virtual-Studio Cinema Without Sets", desc: "Directing cinematic brand films and commercials featuring the founder or talent remotely without costly physical studio rentals.", orderMsg: "Hi Safwan, I want to produce a virtual-studio cinematic film", testMsg: "Hi Safwan, can I request a virtual-studio test scene?" },
           { num: "04", title: "3D Architectural Simulation & 360° Tours", desc: "Full construction progression sequences and immersive 360° interior/exterior camera journeys for real-estate and hospitality developments.", orderMsg: "Hi Safwan, I need a 3D architectural simulation", testMsg: "Hi Safwan, can I request a 3D building test preview?" },
-          { num: "05", title: "High-Retention Commercial Editing & Reels", desc: "Dynamic high-retention pacing, custom sound design and original music, and scroll-stopping visual transitions engineered to convert.", orderMsg: "Hi Safwan, I need high-retention commercial editing", testMsg: "Hi Safwan, can I request a short commercial edit test?" },
+          { num: "05", title: "High-Retention Editing & Sound Design", desc: "Dynamic high-retention pacing, custom sound design and original music, and scroll-stopping visual transitions engineered to convert.", orderMsg: "Hi Safwan, I need high-retention commercial editing", testMsg: "Hi Safwan, can I request a short commercial edit test?" },
           { num: "06", title: "Mall & City Authority PDF Proposals", desc: "Presentation-ready commercial kiosk, partition, and retail booth PDF portfolios built to meet official mall and municipal standards.", orderMsg: "Hi Safwan, I need a mall or city authority PDF proposal", testMsg: "Hi Safwan, can I see a sample PDF proposal?" },
           { num: "07", title: "3D Luxury Logos & Brand Identities", desc: "Complete visual identities and metallic 3D logo treatments engineered to elevate brand authority from the very first impression.", orderMsg: "Hi Safwan, I want a 3D logo and brand identity", testMsg: "Hi Safwan, can I request an initial logo concept test?" },
           { num: "08", title: "High-CTR Thumbnails & Book Covers", desc: "Dramatic, scroll-stopping YouTube thumbnails and editorial book/magazine covers crafted to maximize click-through rates.", orderMsg: "Hi Safwan, I need high-CTR thumbnails or cover design", testMsg: "Hi Safwan, can I request a thumbnail test?" },
@@ -960,7 +1157,7 @@
         guaranteeTitle: "Review Your Commercial First.. Receive the Clean 4K Master Upon Approval",
         guaranteeBody: 'At <strong>SFWAAN PRODUCTION</strong> you commission with full clarity: review a complete watermarked preview cut, refine every detail, and upon final approval receive the clean, broadcast-ready 4K master.',
         guaranteeBtn: "Commission Your Commercial",
-        wmTag: "PROTECTED REVIEW CUT",
+        wmTag: "DIRECTOR'S PREVIEW CUT",
         wmTitle: "Pre-Delivery Watermarked Preview",
         wmSub: "Structured review & revisions — followed by clean 4K master delivery",
         portEyebrow: "PORTFOLIO VAULT & DIRECTOR PROFILE",
@@ -979,17 +1176,49 @@
     };
 
     let currentLang = "ar";
-    const observer = new IntersectionObserver((entries) => {
+    let countersStarted = false;
+
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.08 });
 
+    function runCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+      document.querySelectorAll("[data-count]").forEach(el => {
+        const target = parseInt(el.getAttribute("data-count"), 10);
+        const suffix = el.getAttribute("data-suffix") || "";
+        const duration = 900;
+        const start = performance.now();
+        function frame(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.max(1, Math.round(target * eased)) + suffix;
+          if (p < 1) requestAnimationFrame(frame);
+          else el.textContent = target + suffix;
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    const counterStrip = document.querySelector(".stats-strip");
+    if (counterStrip) {
+      const cObs = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          runCounters();
+          cObs.disconnect();
+        }
+      }, { threshold: 0.15 });
+      cObs.observe(counterStrip);
+    }
+
     function observeReveals() {
-      document.querySelectorAll(".reveal:not(.visible)").forEach(el => observer.observe(el));
+      document.querySelectorAll(".reveal:not(.visible)").forEach(el => revealObserver.observe(el));
     }
 
     function renderLang(lang) {
@@ -1015,6 +1244,8 @@
       document.getElementById("heroBtnPortfolio").textContent = t.heroBtnPortfolio;
       document.getElementById("heroBtnCv").textContent = t.heroBtnCv;
       document.getElementById("heroBtnPdf").textContent = t.heroBtnPdf;
+      document.getElementById("captionName").textContent = t.captionName;
+      document.getElementById("captionRole").textContent = t.captionRole;
 
       t.stats.forEach((s, i) => {
         document.getElementById("stat" + (i + 1)).innerHTML = s;
@@ -1023,10 +1254,13 @@
       document.getElementById("servicesEyebrow").textContent = t.servicesEyebrow;
       document.getElementById("servicesTitle").textContent = t.servicesTitle;
       document.getElementById("servicesDesc").textContent = t.servicesDesc;
-      document.getElementById("servicesGrid").innerHTML = t.services.map(s => `
-        <article class="service-card reveal visible">
+      document.getElementById("servicesGrid").innerHTML = t.services.map((s, idx) => `
+        <article class="service-card reveal visible" style="transition-delay:${Math.min(idx * 40, 240)}ms">
           <div>
-            <span class="service-index">${s.num}</span>
+            <div class="card-top">
+              <div class="icon-badge">${icons[idx % icons.length]}</div>
+              <span class="service-num">${s.num}</span>
+            </div>
             <h3>${s.title}</h3>
             <p>${s.desc}</p>
           </div>
